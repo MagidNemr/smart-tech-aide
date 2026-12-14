@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Tech Aide | حاسبة المواسير</title>
+    <style>
+        :root {
+            --dark-bg: #090d16;
+            --panel-bg: rgba(17, 24, 39, 0.95);
+            --neon-blue: #00d2ff;
+            --neon-green: #00f5d4;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+        }
+        body { 
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
+            background: radial-gradient(circle at top, #111827 0%, var(--dark-bg) 80%); 
+            color: var(--text-main); 
+            margin: 0; 
+            padding: 0; 
+            min-height: 100vh; 
+        }
+        header { 
+            text-align: center; 
+            padding: 30px 20px; 
+            background: linear-gradient(to bottom, rgba(9, 13, 22, 0.9), transparent); 
+            border-bottom: 1px solid rgba(0, 210, 255, 0.2); 
+        }
+        header h1 { margin: 0; font-size: 26px; font-weight: 800; color: #ffffff; text-shadow: 0 0 15px rgba(0, 210, 255, 0.5); }
+        header p { margin: 8px 0 0; font-size: 14px; color: var(--neon-blue); font-weight: 600; }
+        .container { max-width: 600px; margin: 20px auto; padding: 0 15px; }
+        .card { 
+            background: var(--panel-bg); 
+            border: 1px solid rgba(0, 210, 255, 0.15); 
+            border-radius: 16px; 
+            padding: 22px; 
+            margin-bottom: 25px; 
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5); 
+            backdrop-filter: blur(10px); 
+        }
+        .card h2 { margin-top: 0; font-size: 18px; font-weight: 700; color: #ffffff; border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 10px; }
+        .form-group { margin-bottom: 18px; }
+        label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 14px; color: var(--text-muted); }
+        input, select { width: 100%; padding: 12px; background: rgba(9, 13, 22, 0.8); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 8px; box-sizing: border-box; font-size: 16px; color: #ffffff; outline: none; }
+        input:focus, select:focus { border-color: var(--neon-blue); }
+        button { 
+            background: linear-gradient(135deg, #00d2ff, #00f5d4); 
+            color: #090d16; 
+            border: none; 
+            padding: 14px 20px; 
+            font-size: 16px; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            width: 100%; 
+            font-weight: bold; 
+            transition: all 0.3s ease; 
+            box-shadow: 0 4px 15px rgba(0, 210, 255, 0.3); 
+        }
+        button:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0, 210, 255, 0.5); }
+        .result-box { background: rgba(0, 210, 255, 0.05); border: 1px solid rgba(0, 210, 255, 0.2); border-right: 5px solid var(--neon-blue); padding: 18px; border-radius: 8px; margin-top: 15px; display: none; text-align: right; line-height: 1.7; }
+        .value-highlight { font-family: monospace; font-weight: bold; color: var(--neon-green); font-size: 18px; text-shadow: 0 0 5px rgba(0, 245, 212, 0.5); }
+        .nav-links { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+        .nav-links a { text-align: center; background: rgba(0, 210, 255, 0.08); border: 1px solid rgba(0, 210, 255, 0.2); color: var(--neon-blue); padding: 12px; border-radius: 8px; font-weight: bold; text-decoration: none; transition: all 0.3s; }
+        .nav-links a:hover { background: rgba(0, 210, 255, 0.15); }
+        .footer { text-align: center; padding: 25px; font-size: 12px; color: var(--text-muted); }
+    </style>
+</head>
+<body>
+<header>
+    <h1>SMART TECH AIDE ⚡</h1>
+    <p>« مستودع التمديدات - لوحة حسابات وأقطار مواسير الأسلاك »</p>
+</header>
+<div class="container">
+    <div class="card">
+        <h2>📏 حاسبة أقطار مواسير تمديد الأسلاك (Conduit Fill)</h2>
+        <div class="form-group">
+            <label for="wireSize">مقطع سلك النحاس المراد تمريره (مم²):</label>
+            <select id="wireSize">
+                <option value="1.5">1.5 مم²</option>
+                <option value="2.5">2.5 مم²</option>
+                <option value="4">4 مم²</option>
+                <option value="6">6 مم²</option>
+                <option value="10">10 مم²</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="wireCount">إجمالي عدد الأسلاك داخل الماسورة:</label>
+            <input type="number" id="wireCount" placeholder="أدخل عدد الأسلاك..." min="1">
+        </div>
+        <button onclick="calculateConduitValues()">احسب قطر الماسورة المناسب</button>
+        
+        <!-- صندوق استعراض كافة التفاصيل الفنية المفيدة للموقع -->
+        <div id="conduitResult" class="result-box">
+            <h3 style="margin-top: 0; color: #ffffff; border-bottom: 1px dashed rgba(255,255,255,0.1); padding-bottom: 5px;">📊 التقرير الفني الشامل للتمديدات:</h3>
+            <p>• المساحة الكلية الصافية للموصلات بالعازل: <span id="totalAreaOut" class="value-highlight">0</span> مم²</p>
+            <p>• نسبة الإشغال المطبقة بالموقع: <span class="value-highlight">40%</span> (تبقاً للكود القياسي)</p>
+            <p>• الحد الأدنى للقطر الداخلي المطلوب للماسورة: <span id="minDiaOut" class="value-highlight">0</span> مم</p>
+            <p style="font-size: 16px; border-top: 1px solid rgba(0, 210, 255, 0.2); padding-top: 10px;">
+                👈 المقاس التجاري المعتمد للماسورة: <span id="commercialSizeOut" class="value-highlight" style="color: #fbbf24;">0</span>
+            </p>
+        </div>
+    </div>
+
+    <!-- روابط التنقل والرجوع للرئيسية وباقي الحاسبات -->
+    <div class="nav-links">
+        <a href="index.html">⬅ العودة إلى اللوحة الرئيسية للمنصة</a>
+        <a href="factor.html">⚡ الانتقال إلى حاسبة المكثفات (KVAR)</a>
+        <a href="home.html">🏠 الانتقال إلى حاسبة أحمال المنازل</a>
+    </div>
+
+    <div class="footer">
+        جميع الحقوق محفوظة © 2026 - المهندس ماجد النمر للمعلومات
+    </div>
+</div>
+
+<script>
+    function calculateConduitValues() {
+        let size = parseFloat(document.getElementById('wireSize').value);
+        let count = parseInt(document.getElementById('wireCount').value);
+        let resultBox = document.getElementById('conduitResult');
+
+        if (isNaN(count) || count <= 0) {
+            alert("يرجى إدخال عدد أسلاك صحيح أكبر من الصفر.");
+            return;
+        }
+
+        // جدول دقيق للأقطار الخارجية التقريبية للأسلاك السويدي شاملة عازل PVC حسب مقطع النحاس
+        let wireOuterDiameters = {
+            1.5: 3.0,
+            2.5: 3.7,
+            4: 4.3,
+            6: 4.9,
+            10: 6.2
+        };
+
+        let d = wireOuterDiameters[size];
+        // مساحة مقطع السلك الواحد الدائرية شاملة العازل (ط نق تربيع)
+        let singleWireArea = (Math.PI / 4) * Math.pow(d, 2);
+        
+        // إجمالي مساحة الأسلاك مع تطبيق معامل الأمان 1.5 للأسلاك لسهولة الحركة بالموقع
+        let effectiveCount = count * 1.5;
+        let totalArea = effectiveCount * singleWireArea;
+
+        // الكود يشترط ألا تتعدى مساحة الأسلاك 40% من مساحة الماسورة الداخلية
+        let minConduitArea = totalArea / 0.4;
+        let minInnerDiameter = Math.sqrt((minConduitArea * 4) / Math.PI);
+
+        // اختيار المقاس التجاري الفعلي المتاح بالسوق المصري (بالملم والبوصة المقابلة)
+        let commercialSize = "";
+        if (minInnerDiameter <= 16) {
+            commercialSize = "16 مم (1/2 بوصة)";
+        } else if (minInnerDiameter <= 23) {
+            commercialSize = "23 مم (3/4 بوصة)";
+        } else if (minInnerDiameter <= 29) {
+            commercialSize = "29 مم (1 بوصة)";
+        } else if (minInnerDiameter <= 36) {
+            commercialSize = "36 مم (1 و 1/4 بوصة)";
+        } else {
+            commercialSize = "50 مم (2 بوصة أو أكثر - يفضل تقسيم الأسلاك)";
+        }
+
+        // طباعة وإظهار كافة النتائج بالتفصيل الفني المفيد
+        document.getElementById('totalAreaOut').innerText = totalArea.toFixed(1);
+        document.getElementById('minDiaOut').innerText = minInnerDiameter.toFixed(1);
+        document.getElementById('commercialSizeOut').innerText = commercialSize;
+
+        resultBox.style.display = "block";
+    }
+</script>
+</body>
+</html>
