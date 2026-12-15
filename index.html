@@ -556,7 +556,102 @@
         alert("يرجى فتح التطبيق داخل متصفح Pi Browser لإتمام عملية الدفع.");
       }
     }
-  
+  (function() {
+  var stLang = 'ar';
+  var stDict = [
+    ['المنصة البرمجية المعتمدة لهندسة القوى والتحكم الآلي', 'Certified Software Platform for Power & Automation Engineering'],
+    ['تسجيل الدخول باستخدام Pi', 'Sign in with Pi'],
+    ['ليس لديك حساب في شبكة Pi بعد؟', 'Don\'t have a Pi Network account yet?'],
+    ['لتحميل تطبيق Pi Network اضغط هنا', 'Click here to download Pi Network App'],
+    ['نسخ كود الدعوة:', 'Copy Invitation Code:'],
+    ['ادفع 1 Pi لفتح الكل مدى الحياة', 'Pay 1 Pi for 4 Uses'],
+    ['وجهتك الأولى للأدوات الكهربائية والمستلزمات الصناعية', 'Your First Destination for Electrical Tools & Industrial Supplies'],
+    ['متجر Magid Shop', 'Magid Shop Store'],
+    ['حاسبة أحمال المحركات ولوحات الباور 3 فاز', '3-Phase Motor Loads & Power Panels Calculator'],
+    ['قدرة المحرك الميكانيكية باللوحة:', 'Motor Mechanical Power on Nameplate:'],
+    ['أدخل القيمة الرقمية...', 'Enter numeric value...'],
+    ['وحدة القدرة:', 'Power Unit:'],
+    ['حصان (HP)', 'Horsepower (HP)'],
+    ['كيلووات (kW)', 'Kilowatt (kW)'],
+    ['بدء التحليل الهندسي للمحرك', 'Start Motor Engineering Analysis'],
+    ['المكتبة الرقمية الشاملة', 'Comprehensive Digital Library'],
+    ['مستشار الأدوية وبدائلها الذكي', 'Smart Medicine & Alternatives Advisor'],
+    ['المستشار الكهربائي الذكي', 'Smart Electrical Advisor'],
+    ['مستشار وموسوعة السيارات الشامل', 'Comprehensive Cars Advisor & Encyclopedia'],
+    ['مدونة النمر للمعلوميات', 'El-Nemr Info Blog'],
+    ['انتهت التجربة المجانية!', 'Free Trials Ended!'],
+    ['إغلاق', 'Close']
+  ];
+
+  // 1. توحيد مقاس جميع الأزرار وتنسيق الشريط العلوي
+  var css = document.createElement('style');
+  css.innerHTML = '#st-top-bar { position: sticky; top: 0; z-index: 999999; background: #0f172a; border-bottom: 2px solid #f59e0b; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; direction: rtl; box-shadow: 0 4px 15px rgba(0,0,0,0.8); } ' +
+    '.st-lbtn { border-radius: 8px; padding: 6px 14px; font-weight: bold; font-size: 13px; cursor: pointer; border: 1px solid #475569; } ' +
+    'button:not(.st-lbtn), a[href*="html"], a[href*="pinet"], a[href*="minepi"] { width: 100% !important; max-width: 100% !important; min-height: 48px !important; display: flex !important; align-items: center !important; justify-content: center !important; box-sizing: border-box !important; border-radius: 12px !important; font-size: 14px !important; font-weight: 800 !important; margin: 6px 0 !important; }';
+  document.head.appendChild(css);
+
+  window.switchAppLang = function(newLang) {
+    stLang = newLang;
+    document.documentElement.dir = stLang === 'ar' ? 'rtl' : 'ltr';
+    var bAr = document.getElementById('st-btn-ar');
+    var bEn = document.getElementById('st-btn-en');
+    bAr.style.background = stLang === 'ar' ? '#10b981' : '#1e293b';
+    bAr.style.color = stLang === 'ar' ? '#000' : '#fff';
+    bEn.style.background = stLang === 'en' ? '#10b981' : '#1e293b';
+    bEn.style.color = stLang === 'en' ? '#000' : '#fff';
+
+    var inp = document.querySelector('input[type="number"], input[type="text"]');
+    if (inp) inp.placeholder = stLang === 'ar' ? 'أدخل القيمة الرقمية...' : 'Enter numeric value...';
+
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+    var n;
+    while ((n = walker.nextNode())) {
+      var v = n.nodeValue;
+      if (!v || !v.trim()) continue;
+      for (var i = 0; i < stDict.length; i++) {
+        var ar = stDict[i][0], en = stDict[i][1];
+        if (stLang === 'en' && v.indexOf(ar) !== -1) v = v.split(ar).join(en);
+        else if (stLang === 'ar' && v.indexOf(en) !== -1) v = v.split(en).join(ar);
+      }
+      n.nodeValue = v;
+    }
+  };
+
+  function initSmartApp() {
+    if (document.getElementById('st-top-bar')) return;
+    if (localStorage.getItem('smart_tech_credits') === null) {
+      localStorage.setItem('smart_tech_credits', '3');
+    }
+    var creds = localStorage.getItem('smart_tech_credits');
+
+    var bar = document.createElement('div');
+    bar.id = 'st-top-bar';
+    bar.innerHTML = '<div style="display:flex;align-items:center;gap:8px;"><span style="color:#fbbf24;font-weight:bold;font-size:13px;">⚡ المحاولات المتبقية: <b id="st-cred-num" style="color:#10b981;">' + creds + '</b></span></div>' +
+      '<div style="display:flex;gap:6px;">' +
+      '<button type="button" id="st-btn-ar" class="st-lbtn" onclick="window.switchAppLang(\'ar\')" style="background:#10b981;color:#000;border:none;">عربي</button>' +
+      '<button type="button" id="st-btn-en" class="st-lbtn" onclick="window.switchAppLang(\'en\')" style="background:#1e293b;color:#fff;">English</button>' +
+      '</div>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    // تحديث رقم المحاولات المتبقية لحظياً عند أي استخدام
+    setInterval(function() {
+      var el = document.getElementById('st-cred-num');
+      if (el) el.textContent = localStorage.getItem('smart_tech_credits') || '0';
+    }, 500);
+
+    // ربط زر المتجر برابط Magid Shop الرسمي
+    var allBtns = document.querySelectorAll('a, button');
+    for (var j = 0; j < allBtns.length; j++) {
+      if ((allBtns[j].textContent || '').indexOf('Magid Shop') !== -1) {
+        if (allBtns[j].tagName === 'A') allBtns[j].href = 'https://pinet.com';
+        else allBtns[j].onclick = function() { window.open('https://pinet.com', '_blank'); };
+      }
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initSmartApp);
+  else initSmartApp();
+})();
 </script>
 </body>
 </html>
