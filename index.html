@@ -1,657 +1,293 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart Tech Aide | اللوحة الهندسية</title>
- <script src="https://sdk.minepi.com/pi-sdk.js"></script>
-<script>
-  Pi.init({ version: "2.0" });
-</script>
-    <style>
-        :root {
-            --dark-bg: #090d16;
-            --panel-bg: rgba(17, 24, 39, 0.95);
-            --neon-blue: #00d2ff;
-            --neon-green: #00f5d4;
-            --neon-purple: #9d4edd;
-            --text-main: #f3f4f6;
-            --text-muted: #9ca3af;
-        }
-        
-        body {
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            background: radial-gradient(circle at top, #111827 0%, var(--dark-bg) 80%);
-            color: var(--text-main);
-            margin: 0;
-            padding: 0;
-            min-height: 100vh;
-        }
-
-        header {
-            text-align: center;
-            padding: 30px 20px;
-            background: linear-gradient(to bottom, rgba(9, 13, 22, 0.9), transparent);
-            border-bottom: 1px solid rgba(0, 210, 255, 0.2);
-        }
-
-        header h1 {
-            margin: 0;
-            font-size: 26px;
-            font-weight: 800;
-            color: #00ffcc;
-            text-shadow: 0 0 15px rgba(0, 210, 255, 0.5);
-        }
-
-        header p {
-            margin: 8px 0 0;
-            font-size: 14px;
-            color: var(--neon-blue);
-            font-weight: 600;
-            letter-spacing: 0.5px;
-        }
-
-        .container {
-            max-width: 600px;
-            margin: 20px auto 40px;
-            padding: 0 15px;
-        }
-
-        .card {
-            background: var(--panel-bg);
-            border: 1px solid rgba(0, 210, 255, 0.15);
-            border-radius: 16px;
-            padding: 22px;
-            margin-bottom: 25px;
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
-            backdrop-filter: blur(10px);
-        }
-
-        .card h2 {
-            margin-top: 0;
-            font-size: 18px;
-            font-weight: 700;
-            color: #ffffff;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            padding-bottom: 10px;
-        }
-
-        .form-group { margin-bottom: 18px; }
-        
-        label {
-            display: block;
-            margin-bottom: 6px;
-            font-weight: 600;
-            font-size: 14px;
-            color: var(--text-muted);
-        }
-
-        input, select {
-            width: 100%;
-            padding: 12px;
-            background: rgba(9, 13, 22, 0.8);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 8px;
-            box-sizing: border-box;
-            font-size: 16px;
-            color: #ffffff;
-        }
-
-        button {
-            background: linear-gradient(135deg, #6200ee, #7209b7);
-            color: white;
-            border: none;
-            padding: 14px 20px;
-            font-size: 16px;
-            border-radius: 8px;
-            cursor: pointer;
-            width: 100%;
-            font-weight: bold;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(157, 78, 221, 0.3);
-        }
-
-        button:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 6px 20px rgba(157, 78, 221, 0.5);
-        }
-
-        .result-box {
-            background: rgba(0, 210, 255, 0.05);
-            border: 1px solid rgba(0, 210, 255, 0.2);
-            border-right: 5px solid var(--neon-blue);
-            padding: 15px;
-            border-radius: 15px;
-            margin-top: 15px;
-            display: none;
-        }
-
-        .result-box p { margin: 6px 0; font-size: 15px; }
-
-        .value-highlight {
-            font-family: monospace;
-            font-weight: bold;
-            color: var(--neon-green);
-            font-size: 18px;
-            text-shadow: 0 0 5px rgba(0, 245, 212, 0.5);
-        }
-
-        .book-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: rgba(255,255,255,0.02);
-            border: 1px solid rgba(255,255,255,0.05);
-            padding: 12px;
-            border-radius: 8px;
-            margin-bottom: 12px;
-        }
-        .book-info { font-size: 14px; font-weight: 600; }
-        .book-info span { display: block; font-size: 12px; color: var(--text-muted); }
-        
-        .download-btn {
-            background: linear-gradient(135deg, #005f73, #0a9396);
-            padding: 8px 14px;
-            font-size: 13px;
-            border-radius: 6px;
-            width: auto;
-            text-decoration: none;
-            color:#ffffff;
-            font-weight: bold;
-            cursor: pointer;
-            border: none;
-        }
-
-        .nav-links {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            margin-top: 20px;
-        }
-        .nav-links a {
-            text-align: center;
-            background: rgba(0, 210, 255, 0.08);
-            border: 1px solid rgba(0, 210, 255, 0.2);
-            color: var(--neon-blue);
-            padding: 12px;
-            border-radius: 8px;
-            font-weight: bold;
-            text-decoration: none;
-            transition: all 0.3s;
-        }
-        .nav-links a:hover {
-            background: rgba(0, 210, 255, 0.15);
-            box-shadow: 0 0 10px rgba(0, 210, 255, 0.2);
-        }
-        .footer { text-align: center; padding: 25px; font-size: 12px; color: var(--text-muted); }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Tech Aide | المنصة الهندسية</title>
+  <script src="https://minepi.com"></script>
+  <script>try { Pi.init({ version: "2.0" }); } catch(e) {}</script>
+  <style>
+    :root { --dark-bg: #090d16; --panel-bg: rgba(17, 24, 39, 0.92); --neon-blue: #38bdf8; --neon-green: #10b981; --neon-purple: #8b5cf6; --text-main: #f8fafc; --text-muted: #94a3b8; }
+    body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; background: radial-gradient(circle at top, #1e293b, #090d16); color: var(--text-main); margin: 0; padding: 0; min-height: 100vh; }
+    #st-top-bar { position: sticky; top: 0; z-index: 9999; background: rgba(9, 13, 22, 0.95); backdrop-filter: blur(10px); border-bottom: 2px solid #f59e0b; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 20px rgba(0,0,0,0.7); }
+    .st-lbtn { border-radius: 8px; padding: 6px 14px; font-weight: bold; font-size: 13px; cursor: pointer; border: 1px solid #475569; }
+    header { text-align: center; padding: 24px 16px; background: linear-gradient(to bottom, rgba(56, 189, 248, 0.1), transparent); border-bottom: 1px solid rgba(56, 189, 248, 0.2); }
+    header h1 { margin: 0; font-size: 24px; font-weight: 800; color: var(--neon-blue); text-shadow: 0 0 15px rgba(56, 189, 248, 0.4); }
+    header p { margin: 8px 0 0; font-size: 14px; color: var(--text-muted); }
+    .container { max-width: 600px; margin: 20px auto 40px; padding: 0 16px; }
+    .card { background: var(--panel-bg); border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 16px; padding: 20px; margin-bottom: 20px; box-shadow: 0 8px 32px rgba(0,0,0,0.5); }
+    .card h2 { margin-top: 0; font-size: 18px; color: #fbbf24; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; }
+    .form-group { margin-bottom: 14px; }
+    label { display: block; margin-bottom: 6px; font-size: 13px; color: var(--text-muted); font-weight: bold; }
+    input, select { width: 100%; padding: 12px; background: rgba(15, 23, 42, 0.9); border: 1px solid #334155; border-radius: 10px; color: #fff; font-size: 15px; box-sizing: border-box; }
+    .uni-btn { width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 8px; border: none; border-radius: 12px; font-size: 15px; font-weight: 800; cursor: pointer; text-decoration: none; box-sizing: border-box; margin-bottom: 10px; transition: 0.2s; }
+    .uni-btn:hover { transform: translateY(-2px); opacity: 0.95; }
+    .btn-purple { background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: #fff; }
+    .btn-cyan { background: linear-gradient(135deg, #06b6d4, #0284c7); color: #fff; }
+    .btn-gold { background: linear-gradient(135deg, #fbbf24, #d97706); color: #000; }
+    .btn-green { background: linear-gradient(135deg, #10b981, #059669); color: #000; }
+    .result-box { background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.3); border-right: 4px solid var(--neon-green); padding: 15px; border-radius: 10px; margin-top: 15px; display: none; line-height: 1.9; font-size: 14px; }
+    .footer { text-align: center; padding: 16px; font-size: 12px; color: var(--text-muted); }
+  </style>
 </head>
 <body>
+  <div id="st-top-bar">
+    <div style="display:flex;align-items:center;gap:6px;">
+      <span id="lbl-cred" style="color:#fbbf24;font-weight:bold;font-size:13px;">⚡ المحاولات المتبقية:</span>
+      <b id="st-cred-num" style="color:#10b981;font-size:15px;">3</b>
+    </div>
+    <div style="display:flex;gap:6px;">
+      <button type="button" id="st-btn-ar" class="st-lbtn" onclick="setAppLang('ar')" style="background:#10b981;color:#000;border:none;">عربي</button>
+      <button type="button" id="st-btn-en" class="st-lbtn" onclick="setAppLang('en')" style="background:#1e293b;color:#fff;">English</button>
+    </div>
+  </div>
 
-<header>
-    <h2>⚡ SMART TECH AIDE ⚡</h2>
-    <p>« المنصة البرمجية المعتمدة لهندسة القوى والتحكم الآلي »</p>
-</header>
-<!-- ضع الزر هنا كالتالي -->
-<div style="text-align: center; margin: 20px 0;">
-    <button onclick="authWithPi()" style="background-color: #622d86; color: white; padding: 12px 24px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">
-        تسجيل الدخول باستخدام Pi
-    </button>
-</div>
-<div class="container">
+  <header>
+    <h1>⚡ SMART TECH AIDE ⚡</h1>
+    <p id="txt-sub">المنصة البرمجية المعتمدة لهندسة القوى والتحكم الآلي</p>
+  </header>
+
+  <div class="container">
+    <button type="button" id="btn-pi-auth" class="uni-btn btn-purple" onclick="authWithPi()">👤 تسجيل الدخول باستخدام Pi</button>
+    <button type="button" id="btn-pi-pay" class="uni-btn btn-gold" onclick="payWithPi(1)">💎 ادفع 1 Pi لشحن 4 استخدامات إضافية</button>
+    <a href="https://pinet.com" target="_blank" id="btn-store" class="uni-btn btn-green">🛒 متجر Magid Shop للمعدات الكهربائية</a>
 
     <div class="card">
-        <h2><span style="color: #00ffcc;">🏭 حاسبة أحمال المحركات ولوحات الباور3 فاز</span></h2>
-                <div class="form-group">
-            <label for="indPower">قدرة المحرك الميكانيكية بالموقع:</label>
-            <input type="number" id="indPower" placeholder="أدخل القيمة الرقمية...">
-        </div>
-        <div class="form-group">
-            <label for="indUnit">وحدة القدرة:</label>
-            <select id="indUnit">
-                <option value="hp">حصان (HP)</option>
-                <option value="kw">كيلوواط (kW)</option>
-                            </select>
-        </div>
-        <button onclick="calculateIndustrial()">
-               <span style="font-weight: bold;"> تحليل المكونات الصناعية العمومية </span>
-                   <span style="color: #00ffcc;">➔</span>
-            
-            
-       <div id="indResult" class="result-box">
-            <p><strong>تيار الحمل الكامل (FLA):</strong> <span id="indCurrentRes" class="value-highlight">0</span> أمبير</p>
-            <p><strong>قاطع اللوحة الرئيسي (MCCB):</strong> <span id="indBreakerRes" class="value-highlight">0</span> أمبير</p>
-            <p><strong>سعة الكونتاكتور المناسب:</strong> <span id="indContactorRes" class="value-highlight">0</span> أمبير</p>
-            <p><strong>مدى ضبط الأوفرلود الحركي:</strong> <span id="indOverloadRes" class="value-highlight">0</span> أمبير</p>
-            <p><strong>مقطع كابل النحاس بالدكت:</strong> <span id="indCableRes" class="value-highlight">0</span> مم²</p>
-        </div>
+      <h2 id="txt-calc-h">⚙️ حاسبة أحمال المحركات ولوحات الباور 3 فاز</h2>
+      <div class="form-group">
+        <label id="lbl-pow">قدرة المحرك الميكانيكية باللوحة:</label>
+        <input type="number" id="indPower" placeholder="أدخل القيمة الرقمية (مثال: 10)">
+      </div>
+      <div class="form-group">
+        <label id="lbl-unit">وحدة القدرة:</label>
+        <select id="indUnit">
+          <option value="hp" id="opt-hp">حصان (HP)</option>
+          <option value="kw" id="opt-kw">كيلووات (kW)</option>
+        </select>
+      </div>
+      <button type="button" id="btn-calc" class="uni-btn btn-purple" onclick="useTool('calc')">🔍 بدء التحليل الهندسي للمحرك</button>
+      <div id="indResult" class="result-box"></div>
     </div>
 
-     
-        
-   <div class="card">
-   <div class="form-group">
-         <!-- زر فتح المكتبة الفنية الشاملة المستقلة -->
-<div class="form-group" style="margin-bottom: 15px;">
-    <a href="search-library.html" style="display: flex; align-items: center; justify-content: space-between;background: linear-gradient(135deg, #005f73, #0a9396);color: white; text-decoration: none; padding: 15px; margin: 10px; border-radius: 12px; text-decoration: none; font-size: 15px; border: 1px solid #00ffcc;">
-        <span style="font-weight: bold;">📚 المكتبة الرقمية الشاملة </span>
-        <span style="color: #00ffcc;">➔</span>
-    </a>
-</div>
-   <a href="medicine.html" class="btn-card" style="display: flex; align-items: center; justify-content: space-between;background: linear-gradient(135deg, #005f73, #0a9396);color: white; text-decoration: none; padding: 15px; margin: 10px; border-radius: 12px; text-decoration: none; font-size: 15px; border: 1px solid #00ffcc;">
-       <span>💊 مستشار الأدوية وبدائلها الذكي</span>             
-              <span style="color: #00ffcc;">➔</span>
-      
-            <a href="ai.html" style=" display: flex; align-items: center; justify-content: space-between;background: linear-gradient(135deg, #005f73, #0a9396);color: white; text-decoration: none; padding: 15px; margin: 10px; border-radius: 12px; text-decoration: none; font-size: 15px; border: 1px solid #00ffcc;">
-    <span>⚡ المستشار الكهربائي الذكي </span>
-                <span style="color: #00ffcc;">➔</span>
-         </a> 
-            <!-- الزر الجديد: مستشار السيارات والمرور -->                
- <a href="cars.html" style=" display: flex; align-items: center; justify-content: space-between;background: linear-gradient(135deg, #005f73, #0a9396);color: white; text-decoration: none; padding: 15px; margin: 10px; border-radius: 12px; text-decoration: none; font-size: 15px; border: 1px solid #00ffcc;">
-    <span> 🚗 مستشار وموسوعة السيارات الشامل </span>
-                <span style="color: #00ffcc;">➔</span>
-         </a>  
-        <!-- زر مدونة النمر الفيروزي المميز -->
-                        <a href="https://magid-nemr.blogspot.com/"style="display: flex; align-items: center; justify-content: space-between;background: linear-gradient(135deg, #005f73, #0a9396);color: white; text-decoration: none; padding: 15px; margin: 10px; border-radius: 12px; text-decoration: none; font-size: 15px; border: 1px solid #00ffcc;">
-            <span>🌐 مدونة النمر للمعلوميات</span>
-            <span style="color: #00ffcc;">➔</span>
+    <div class="card">
+      <h2 id="txt-tools-h">🧰 الأدوات والمستشارون الذكيون</h2>
+      <button type="button" id="t-lib" class="uni-btn btn-cyan" onclick="useTool('search-library.html')">📚 المكتبة الرقمية الشاملة</button>
+      <button type="button" id="t-med" class="uni-btn btn-cyan" onclick="useTool('medicine.html')">💊 مستشار الأدوية وبدائلها الذكي</button>
+      <button type="button" id="t-ele" class="uni-btn btn-cyan" onclick="useTool('electro.html')">⚡ المستشار الكهربائي الذكي</button>
+      <button type="button" id="t-car" class="uni-btn btn-cyan" onclick="useTool('cars.html')">🚗 مستشار وموسوعة السيارات الشامل</button>
+      <button type="button" id="t-con" class="uni-btn btn-cyan" onclick="useTool('conduit.html')">🔌 حاسبة أقطار مواسير الكابلات</button>
+      <button type="button" id="t-fac" class="uni-btn btn-cyan" onclick="useTool('factor.html')">📊 حاسبة تحسين معامل القدرة</button>
+    </div>
+  </div>
+  <div id="payModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:99999;align-items:center;justify-content:center;padding:20px;">
+    <div style="background:#0f172a;border:2px solid #f59e0b;border-radius:16px;max-width:420px;width:100%;padding:24px;text-align:center;color:#fff;">
+      <div style="font-size:40px;margin-bottom:10px;">🔒</div>
+      <h3 id="m-title" style="color:#fbbf24;margin:0 0 10px 0;">انتهى رصيد الاستخدامات!</h3>
+      <p id="m-desc" style="color:#cbd5e1;font-size:14px;line-height:1.7;margin-bottom:20px;">لقد استنفدت رصيدك الحالي. ادفع 1 Pi الآن لشحن 4 استخدامات إضافية جديدة فوراً!</p>
+      <button type="button" id="m-pay-btn" class="uni-btn btn-gold" onclick="payWithPi(1)">💎 ادفع 1 Pi لشحن 4 استخدامات</button>
+      <button type="button" id="m-close-btn" class="uni-btn" style="background:#334155;color:#fff;margin-top:8px;" onclick="document.getElementById('payModal').style.display='none'">✕ إغلاق</button>
+    </div>
+  </div>
 
-           <!-- زر حاسبة أقطار المواسير -->
-        <a href="conduit.html" style="display: flex; align-items: center; justify-content: space-between;background: linear-gradient(135deg, #005f73, #0a9396);color: white; text-decoration: none; padding: 15px; margin: 10px; border-radius: 12px; text-decoration: none; font-size: 15px; border: 1px solid #00ffcc;">
-            <span>📐 حاسبة أقطار مواسير التمديد </span>
-            <span style="color: #00ffcc;">➔</span>
-        </a>
+  <div class="footer" id="txt-foot">جميع الحقوق محفوظة © المهندس المطور ماجد نمر</div>
 
-        <!-- زر حاسبة مكثفات معامل القدرة -->
-        <a href="factor.html" style="display: flex; align-items: center; justify-content: space-between;background: linear-gradient(135deg, #005f73, #0a9396);color: white; text-decoration: none; padding: 15px; margin: 10px; border-radius: 12px; text-decoration: none; font-size: 15px; border: 1px solid #00ffcc;">
-            <span>⚡ حاسبة مكثفات معامل القدرة </span>
-            <span style="color: #00ffcc;">➔</span>
-        </a>
+  <script>
+    var curLang = 'ar';
+    var texts = {
+      ar: {
+        cred: '⚡ المحاولات المتبقية:',
+        sub: 'المنصة البرمجية المعتمدة لهندسة القوى والتحكم الآلي',
+        auth: '👤 تسجيل الدخول باستخدام Pi',
+        pay: '💎 ادفع 1 Pi لشحن 4 استخدامات إضافية',
+        store: '🛒 متجر Magid Shop للمعدات الكهربائية',
+        calcH: '⚙️ حاسبة أحمال المحركات ولوحات الباور 3 فاز',
+        pow: 'قدرة المحرك الميكانيكية باللوحة:',
+        ph: 'أدخل القيمة الرقمية (مثال: 10)',
+        unit: 'وحدة القدرة:',
+        hp: 'حصان (HP)',
+        kw: 'كيلووات (kW)',
+        calcBtn: '🔍 بدء التحليل الهندسي للمحرك',
+        toolsH: '🧰 الأدوات والمستشارون الذكيون',
+        lib: '📚 المكتبة الرقمية الشاملة',
+        med: '💊 مستشار الأدوية وبدائلها الذكي',
+        ele: '⚡ المستشار الكهربائي الذكي',
+        car: '🚗 مستشار وموسوعة السيارات الشامل',
+        con: '🔌 حاسبة أقطار مواسير الكابلات',
+        fac: '📊 حاسبة تحسين معامل القدرة',
+        mTitle: 'انتهى رصيد الاستخدامات!',
+        mDesc: 'لقد استنفدت رصيدك الحالي. ادفع 1 Pi الآن لشحن 4 استخدامات إضافية جديدة فوراً!',
+        mPay: '💎 ادفع 1 Pi لشحن 4 استخدامات',
+        mClose: '✕ إغلاق',
+        foot: 'جميع الحقوق محفوظة © المهندس المطور ماجد نمر'
+      },
+      en: {
+        cred: '⚡ Remaining Credits:',
+        sub: 'Certified Software Platform for Power & Automation Engineering',
+        auth: '👤 Sign in with Pi',
+        pay: '💎 Pay 1 Pi for 4 Additional Uses',
+        store: '🛒 Magid Shop Electrical Equipment Store',
+        calcH: '⚙️ 3-Phase Motor Loads & Power Panels Calculator',
+        pow: 'Motor Mechanical Power on Nameplate:',
+        ph: 'Enter numeric value (e.g., 10)',
+        unit: 'Power Unit:',
+        hp: 'Horsepower (HP)',
+        kw: 'Kilowatt (kW)',
+        calcBtn: '🔍 Start Motor Engineering Analysis',
+        toolsH: '🧰 Smart Tools & Advisors',
+        lib: '📚 Comprehensive Digital Library',
+        med: '💊 Smart Medicine & Alternatives Advisor',
+        ele: '⚡ Smart Electrical Advisor',
+        car: '🚗 Comprehensive Cars Advisor & Encyclopedia',
+        con: '🔌 Cable Conduit Size Calculator',
+        fac: '📊 Power Factor Correction Calculator',
+        mTitle: 'Credits Exhausted!',
+        mDesc: 'You have used your available credits. Pay 1 Pi now to recharge 4 new uses immediately!',
+        mPay: '💎 Pay 1 Pi to Recharge 4 Uses',
+        mClose: '✕ Close',
+        foot: 'All Rights Reserved © Eng. Developer Magid Nemr'
+      }
+    };
 
-        <!-- زر حاسبة أحمال المنازل -->
-        <a href="home.html" style="display: flex; align-items: center; justify-content: space-between;background: linear-gradient(135deg, #005f73, #0a9396);color: white; text-decoration: none; padding: 15px; margin: 10px; border-radius: 12px; text-decoration: none; font-size: 15px; border: 1px solid #00ffcc;">
-            <span>🏠 حاسبة أحمال وتمديدات المنازل </span>
-            <span style="color: #00ffcc;">➔</span>
-        </a>
-    </div></div>
+    function updateCredDisplay() {
+      if (localStorage.getItem('smart_tech_credits') === null) {
+        localStorage.setItem('smart_tech_credits', '3');
+      }
+      document.getElementById('st-cred-num').textContent = localStorage.getItem('smart_tech_credits');
+    }
 
-<div class="footer">
-    <p>جميع الحقوق محفوظة © المهندس المطور ماجد نمر 2026</p>
-</div>
+    function setAppLang(lang) {
+      curLang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.documentElement.lang = lang;
+      var t = texts[lang];
+      document.getElementById('st-btn-ar').style.background = lang === 'ar' ? '#10b981' : '#1e293b';
+      document.getElementById('st-btn-ar').style.color = lang === 'ar' ? '#000' : '#fff';
+      document.getElementById('st-btn-en').style.background = lang === 'en' ? '#10b981' : '#1e293b';
+      document.getElementById('st-btn-en').style.color = lang === 'en' ? '#000' : '#fff';
 
-<script>
-    function calculateIndustrial() {
-      var power = parseFloat(document.getElementById('indPower').value);
-      var unit = document.getElementById('indUnit').value;
-      if (isNaN(power) || power <= 0) {
-        alert("يرجى إدخال قيمة صحيحة");
+      document.getElementById('lbl-cred').textContent = t.cred;
+      document.getElementById('txt-sub').textContent = t.sub;
+      document.getElementById('btn-pi-auth').textContent = t.auth;
+      document.getElementById('btn-pi-pay').textContent = t.pay;
+      document.getElementById('btn-store').textContent = t.store;
+      document.getElementById('txt-calc-h').textContent = t.calcH;
+      document.getElementById('lbl-pow').textContent = t.pow;
+      document.getElementById('indPower').placeholder = t.ph;
+      document.getElementById('lbl-unit').textContent = t.unit;
+      document.getElementById('opt-hp').textContent = t.hp;
+      document.getElementById('opt-kw').textContent = t.kw;
+      document.getElementById('btn-calc').textContent = t.calcBtn;
+      document.getElementById('txt-tools-h').textContent = t.toolsH;
+      document.getElementById('t-lib').textContent = t.lib;
+      document.getElementById('t-med').textContent = t.med;
+      document.getElementById('t-ele').textContent = t.ele;
+      document.getElementById('t-car').textContent = t.car;
+      document.getElementById('t-con').textContent = t.con;
+      document.getElementById('t-fac').textContent = t.fac;
+      document.getElementById('m-title').textContent = t.mTitle;
+      document.getElementById('m-desc').textContent = t.mDesc;
+      document.getElementById('m-pay-btn').textContent = t.mPay;
+      document.getElementById('m-close-btn').textContent = t.mClose;
+      document.getElementById('txt-foot').textContent = t.foot;
+    }
+
+    function useTool(target) {
+      updateCredDisplay();
+      var creds = parseInt(localStorage.getItem('smart_tech_credits') || '0', 10);
+      if (creds <= 0) {
+        document.getElementById('payModal').style.display = 'flex';
         return;
       }
-      var kw = unit === 'hp' ? power * 0.746 : power;
-      var fli = kw / (1.732 * 0.38 * 0.84 * 0.85);
-      var breaker = Math.ceil(fli * 1.6);
-      var contactor = Math.ceil(fli * 1.25);
-      var olMin = (fli * 0.9).toFixed(1);
-      var olMax = (fli * 1.15).toFixed(1);
-      var cable = (fli / 2.8).toFixed(1);
-      if (cable < 2.5) cable = 2.5;
-
-      document.getElementById('indCurrentRes').innerText = fli.toFixed(1) + " A";
-      document.getElementById('indBreakerRes').innerText = breaker + " A";
-      document.getElementById('indContactorRes').innerText = contactor + " A";
-      document.getElementById('indOverloadRes').innerText = olMin + " - " + olMax + " A";
-      document.getElementById('indCableRes').innerText = cable + " mm²";
-      document.getElementById('indResult').style.display = "block";
-    }
-
-    function searchInNimerBlog() {
-      var query = document.getElementById('bookSearchInput').value.trim();
-      if (query) {
-        var blogUrl = "https://blogspot.com";
-        window.open(blogUrl + "/search?q=" + encodeURIComponent(query), '_blank');
+      if (target === 'calc') {
+        var power = parseFloat(document.getElementById('indPower').value);
+        if (isNaN(power) || power <= 0) {
+          alert(curLang === 'ar' ? '⚠️ يرجى إدخال قيمة صحيحة لقدرة المحرك أولاً.' : '⚠️ Please enter a valid motor power value first.');
+          return;
+        }
+        localStorage.setItem('smart_tech_credits', (creds - 1).toString());
+        updateCredDisplay();
+        calculateIndustrial(power);
       } else {
-        alert("الرجاء كتابة اسم الكتاب أولاً يا هندسة");
+        localStorage.setItem('smart_tech_credits', (creds - 1).toString());
+        updateCredDisplay();
+        window.location.href = target;
       }
     }
 
-    function showBookAlert(bookName) {
-      alert("جاري تجهيز رابط التحميل المباشر لـ (" + bookName + ") يرجى المحاولة لاحقاً");
-    }
+    function calculateIndustrial(power) {
+      var unit = document.getElementById('indUnit').value;
+      var kw = unit === 'hp' ? power * 0.746 : power;
+      var flc = kw / (1.732 * 0.38 * 0.85 * 0.88);
+      var breaker = Math.ceil(flc * 1.5);
+      var contactor = Math.ceil(flc * 1.25);
+      var olMin = (flc * 0.8).toFixed(1);
+      var olMax = (flc * 1.15).toFixed(1);
+      var cable = (flc / 3.5).toFixed(1);
+      if (cable < 1.5) cable = 1.5;
 
-    function onIncompletePaymentFound(payment) {
-      console.log("تم العثور على معاملة دفع غير مكتملة:", payment);
-    }
-
-   // إنشاء وتنسيق بطاقة الترحيب الفخمة تلقائياً
-    function showVIPWelcome(username) {
-      // إزالة أي إشعار سابق إن وجد
-      const oldToast = document.getElementById('vip-pi-toast');
-      if (oldToast) oldToast.remove();
-
-      const toast = document.createElement('div');
-      toast.id = 'vip-pi-toast';
-      toast.innerHTML = `
-        <div style="display: flex; align-items: center; gap: 12px;">
-          <div style="background: linear-gradient(135deg, #ffd700, #ff8c00); color: #090d16; width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: bold; box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);">
-            ⚡
-          </div>
-          <div style="text-align: right;">
-            <div style="color: #ffd700; font-size: 13px; font-weight: bold; letter-spacing: 0.5px;">تم التوثيق بنجاح عبر شبكة Pi</div>
-            <div style="color: #ffffff; font-size: 16px; font-weight: bold; margin-top: 2px;">أهلاً بك يا هندسة <span style="color: #00f5d4;">@${username}</span></div>
-          </div>
-        </div>
-      `;
-
-      Object.assign(toast.style, {
-        position: 'fixed',
-        top: '-100px',
-        left: '50%',
-        transform: 'translateX(-50%)',
-        background: 'rgba(17, 24, 39, 0.96)',
-        backdropFilter: 'blur(10px)',
-        border: '1.5px solid #ffd700',
-        borderRadius: '16px',
-        padding: '14px 22px',
-        boxShadow: '0 10px 30px rgba(0, 0, 0, 0.8), 0 0 20px rgba(255, 215, 0, 0.25)',
-        zIndex: '9999',
-        transition: 'top 0.6s cubic-bezier(0.22, 1, 0.36, 1)',
-        minWidth: '290px',
-        maxWidth: '90%'
-      });
-
-      document.body.appendChild(toast);
-
-      // حركة نزول ناعمة من الأعلى
-      setTimeout(() => {
-        toast.style.top = '20px';
-      }, 50);
-
-      // اختفاء تلقائي بعد 5 ثوانٍ
-      setTimeout(() => {
-        toast.style.top = '-120px';
-        setTimeout(() => toast.remove(), 600);
-      }, 5000);
+      var res = document.getElementById('indResult');
+      if (curLang === 'ar') {
+        res.innerHTML = '<b>⚡ التيار المقنن (FLC):</b> ' + flc.toFixed(1) + ' أمبير<br>' +
+          '<b>🛡️ القاطع الرئيسي (MCCB):</b> ' + breaker + ' أمبير<br>' +
+          '<b>🔌 الكونتاكتور (AC-3):</b> ' + contactor + ' أمبير<br>' +
+          '<b>🌡️ ضبط الأوفرلود الحراري:</b> ' + olMin + ' - ' + olMax + ' أمبير<br>' +
+          '<b>🧵 مقطع كابل الباور النحاس:</b> ' + cable + ' مم²';
+      } else {
+        res.innerHTML = '<b>⚡ Full Load Current (FLC):</b> ' + flc.toFixed(1) + ' A<br>' +
+          '<b>🛡️ Main Breaker (MCCB):</b> ' + breaker + ' A<br>' +
+          '<b>🔌 Contactor (AC-3):</b> ' + contactor + ' A<br>' +
+          '<b>🌡️ Thermal Overload Range:</b> ' + olMin + ' - ' + olMax + ' A<br>' +
+          '<b>🧵 Copper Power Cable Size:</b> ' + cable + ' mm²';
+      }
+      res.style.display = 'block';
     }
 
     async function authWithPi() {
       try {
-        const scopes = ['username', 'payments'];
-        const auth = await Pi.authenticate(scopes, onIncompletePaymentFound);
-        const username = auth.user.username;
-
-        // عرض رسالة الترحيب الفخمة
-        showVIPWelcome(username);
-
-        // تحديث شكل الزر في الصفحة ليصبح شارة ترحيب دائمة
-        const loginBtn = document.querySelector('button[onclick="authWithPi()"]');
-        if (loginBtn) {
-          loginBtn.innerHTML = `✅ متصل بحساب: <span style="color: #ffd700; margin-right: 5px;">@${username}</span>`;
-          loginBtn.style.background = 'linear-gradient(135deg, #064e3b, #047857)';
-          loginBtn.style.border = '1px solid #00f5d4';
-          loginBtn.style.boxShadow = '0 0 15px rgba(0, 245, 212, 0.3)';
-        }
-      } catch (error) {
-        alert("تعذر إتمام تسجيل الدخول: " + (error.message || error));
-      }
-    }
-// رابط الدعوة المباشر الخاص بك لتحميل تطبيق Pi Network
-    const MY_PI_INVITE_LINK = "https://minepi.com";
-
-    function copyReferralLink() {
-      if (navigator.clipboard) {
-       navigator.clipboard.writeText("MagidNemr123456789").then(function() {
-          showVIPWelcome("تم نسخ كود الدعوة: MagidNemr123456789");
-        }).catch(function() {
-          alert("رابط الدعوة الخاص بك هو:\n" + MY_PI_INVITE_LINK);
-        });
-      } else {
-        alert("رابط الدعوة الخاص بك هو:\n" + MY_PI_INVITE_LINK);
+        var auth = await Pi.authenticate(['username', 'payments'], function() {});
+        document.getElementById('btn-pi-auth').textContent = '✅ ' + auth.user.username;
+      } catch (e) {
+        alert(curLang === 'ar' ? '⚠️ يرجى فتح التطبيق داخل متصفح Pi Browser لتسجيل الدخول.' : '⚠️ Please open inside Pi Browser to sign in.');
       }
     }
 
-    // 1. إضافة بطاقة رابط الدعوة وزر الدفع تحت زر الدخول مباشرة
-    window.addEventListener('DOMContentLoaded', function() {
-      const loginBtn = document.querySelector('button[onclick="authWithPi()"]');
-      if (loginBtn && !document.getElementById('pi-invite-box')) {
-        const inviteContainer = document.createElement('div');
-        inviteContainer.id = 'pi-invite-box';
-        inviteContainer.style.textAlign = 'center';
-        inviteContainer.style.marginTop = '14px';
-
-      inviteContainer.innerHTML =
-          '<div style="background: rgba(17, 24, 39, 0.95); border: 1px solid #00f5d4; border-radius: 14px; padding: 14px; max-width: 340px; margin: 0 auto 12px auto; box-shadow: 0 4px 15px rgba(0, 245, 212, 0.15);">' +
-            '<div style="color: #e5e7eb; font-size: 13px; font-weight: bold; margin-bottom: 8px;">ليس لديك حساب في شبكة Pi بعد؟</div>' +
-            '<a href="' + MY_PI_INVITE_LINK + '" target="_blank" style="display: block; background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(255, 140, 0, 0.15)); border: 1.5px solid #ffd700; color: #ffd700; padding: 11px 14px; border-radius: 10px; font-size: 13.5px; font-weight: bold; text-decoration: none; margin-bottom: 10px; box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);">' +
-              '📲 لتحميل تطبيق Pi Network اضغط هنا' +
-            '</a>' +
-            '<div style="color: #9ca3af; font-size: 12px; margin-bottom: 6px;"><strong style="color: #00f5d4; letter-spacing: 0.5px;"></strong></div>' +
-            '<button type="button" onclick="copyReferralLink()" style="background: linear-gradient(135deg, #00f5d4, #00bbf9); color: #090d16; border: none; padding: 10px 16px; border-radius: 10px; font-size: 13px; font-weight: bold; cursor: pointer; width: 100%; margin: 0; box-shadow: 0 2px 10px rgba(0, 245, 212, 0.3);">' +
-              'نسخ كود الدعوة 📋' +
-            '</button>' +
-          '</div>' +
-          '<button type="button" id="pi-pay-btn" onclick="payWithPi(1, \'فتح الاستخدام غير المحدود - Smart Tech Aide\')" style="background: linear-gradient(135deg, #ffd700 0%, #ff8c00 100%); color: #090d16; padding: 13px 24px; border: none; border-radius: 12px; font-size: 15px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 20px rgba(255, 215, 0, 0.35); width: 100%; max-width: 340px; margin: 0 auto; display: block;">' +
-            '⚡ الدفع بعملة Pi للاستخدام الكامل (1 Pi)' +
-          '</button>' +
-          '<div style="margin-top: 14px; background: rgba(17, 24, 39, 0.95); border: 1.5px solid #ffd700; border-radius: 14px; padding: 14px; max-width: 340px; margin-left: auto; margin-right: auto; box-shadow: 0 4px 20px rgba(255, 215, 0, 0.2);">' +
-            '<div style="color: #ffd700; font-size: 13px; font-weight: bold; margin-bottom: 6px;">⚡ وجهتك الأولى للأدوات الكهربائية والمستلزمات الصناعية ⚡</div>' +
-            '<a href="shop.html" target="_blank" style="display: block; background: linear-gradient(135deg, #6b21a8, #9333ea); color: #ffffff; border: 1px solid #ffd700; padding: 12px 20px; border-radius: 10px; font-size: 15px; font-weight: bold; text-decoration: none; box-shadow: 0 4px 15px rgba(147, 51, 234, 0.4);">' +
-              '🛒 متجر Magid Shop' +
-            '</a>' +
-          '</div>';
-          loginBtn.parentNode.insertBefore(inviteContainer, loginBtn.nextSibling);
-      }
-
-     const allInteractiveItems = document.querySelectorAll('a, button');
-  allInteractiveItems.forEach(function(item, index) {
-    const itemIdAttr = item.id || '';
-    const itemOnClick = item.getAttribute('onclick') || '';
-    const itemHref = item.getAttribute('href') || '';
-    const itemText = item.innerText || '';
-
-    // استثناء الأزرار العلوية (تسجيل الدخول، المتجر، تحميل التطبيق، والدفع) لكي لا تُقفل أبداً
-    if (
-      itemIdAttr === 'pi-pay-btn' ||
-      itemOnClick.includes('authWithPi') ||
-      itemOnClick.includes('copyReferral') ||
-      itemOnClick.includes('payWithPi') ||
-      itemOnClick.includes('pro-upgrade-modal') ||
-      itemHref.includes('minepi.com') ||
-      itemHref.includes('magidshop') ||
-      itemText.includes('تسجيل الدخول') ||
-      itemText.includes('المتجر') ||
-      itemText.includes('تحميل') ||
-      itemText.includes('Magid Shop')
-    ) {
-      return; 
-    }
-        if (item.tagName === 'BUTTON' && itemOnClick) {
-          item.removeAttribute('onclick');
-          item.addEventListener('click', function(e) {
-            var credits = localStorage.getItem('smart_tech_credits');
-            if (credits === null) { credits = 3; localStorage.setItem('smart_tech_credits', '3'); }
-            credits = parseInt(credits, 10);
-            if (credits <= 0) {
-              e.preventDefault();
-              e.stopPropagation();
-              showUpgradeModal();
-              return;
-            }
-            localStorage.setItem('smart_tech_credits', (credits - 1).toString());
-            new Function(itemOnClick)();
-          });
-        } else {
-          item.addEventListener('click', function(e) {
-            var credits = localStorage.getItem('smart_tech_credits');
-            if (credits === null) { credits = 3; localStorage.setItem('smart_tech_credits', '3'); }
-            credits = parseInt(credits, 10);
-            if (credits <= 0) {
-              e.preventDefault();
-              e.stopPropagation();
-              showUpgradeModal();
-            } else {
-              localStorage.setItem('smart_tech_credits', (credits - 1).toString());
-            }
-          });
-        }
-
-    // 3. نافذة طلب الدفع الفخمة عند انتهاء التجربة المجانية
-    function showUpgradeModal() {
-       
-      const oldModal = document.getElementById('pro-upgrade-modal');
-      if (oldModal) oldModal.remove();
-
-      const modal = document.createElement('div');
-      modal.id = 'pro-upgrade-modal';
-      modal.innerHTML =
-        '<div style="background: rgba(17, 24, 39, 0.98); border: 2px solid #ffd700; border-radius: 20px; padding: 28px 22px; max-width: 340px; width: 90%; text-align: center; box-shadow: 0 0 35px rgba(255, 215, 0, 0.3);">' +
-          '<div style="font-size: 42px; margin-bottom: 10px;">👑</div>' +
-          '<h3 style="color: #ffd700; margin: 0 0 10px 0; font-size: 20px;">انتهت التجربة المجانية!</h3>' +
-          '<p style="color: #e5e7eb; font-size: 14px; line-height: 1.6; margin-bottom: 20px;">' +
-            'لقد استخدمت فرصتك المجانية لتجربة هذه الأداة. ادفع <strong>1 Pi</strong> الآن لفتح جميع الحاسبات والمستشارين الذكيين بلا حدود مدى الحياة!' +
-          '</p>' +
-          '<button type="button" onclick="document.getElementById(\'pro-upgrade-modal\').remove(); payWithPi(1, \'فتح الاستخدام غير المحدود - Smart Tech Aide\');" style="background: linear-gradient(135deg, #ffd700, #ff8c00); color: #090d16; border: none; padding: 14px 20px; border-radius: 12px; font-weight: bold; font-size: 15px; width: 100%; cursor: pointer; margin-bottom: 10px;">' +
-            '⚡ ادفع 1 Pi وافتح الكل الآن' +
-          '</button>' +
-          '<button type="button" onclick="document.getElementById(\'pro-upgrade-modal\').remove();" style="background: transparent; color: #9ca3af; border: 1px solid #374151; padding: 10px; border-radius: 10px; font-size: 13px; width: 100%; cursor: pointer;">' +
-            'إغلاق' +
-          '</button>' +
-        '</div>';
-
-      Object.assign(modal.style, {
-        position: 'fixed', top: '0', left: '0', width: '100%', height: '100%',
-        background: 'rgba(0, 0, 0, 0.85)', backdropFilter: 'blur(6px)',
-        display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: '10000'
-      });
-      document.body.appendChild(modal);
-    } 
-
-    // 5. دالة الدفع بعملة Pi
-    async function payWithPi(amount, memo) {
+    async function payWithPi(amount) {
       try {
-        const scopes = ['username', 'payments'];
-        await Pi.authenticate(scopes, onIncompletePaymentFound);
-
+        await Pi.authenticate(['username', 'payments'], function() {});
         Pi.createPayment({
           amount: amount,
-          memo: memo,
-          metadata: { app: "SmartTechAide", plan: "Pro" }
+          memo: 'Smart Tech Aide - 4 Uses Recharge',
+          metadata: { app: 'SmartTechAide', uses: 4 }
         }, {
           onReadyForServerApproval: function(paymentId) {
-            console.log("جاهز لموافقة الخادم:", paymentId);
+            fetch('/api/pi-pay', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ action: 'approve', paymentId: paymentId })
+            });
           },
           onReadyForServerCompletion: function(paymentId, txid) {
-           var curCredits = parseInt(localStorage.getItem('smart_tech_credits') || '0', 10);
-          var newTotal = curCredits + 4;
-          localStorage.setItem('smart_tech_credits', newTotal.toString());
-          alert('✅ تم الدفع بنجاح! تم شحن 4 استخدامات جديدة في رصيدك (الرصيد الحالي: ' + newTotal + ').');
+            fetch('/api/pi-pay', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ action: 'complete', paymentId: paymentId, txid: txid })
+            }).then(function() {
+              var cur = parseInt(localStorage.getItem('smart_tech_credits') || '0', 10);
+              localStorage.setItem('smart_tech_credits', (cur + 4).toString());
+              updateCredDisplay();
+              document.getElementById('payModal').style.display = 'none';
+              alert(curLang === 'ar' ? '✅ تم الدفع بنجاح! تم شحن 4 استخدامات جديدة.' : '✅ Payment successful! 4 new uses recharged.');
+            });
           },
-          onCancel: function(paymentId) {
-            console.log("تم إلغاء الدفع:", paymentId);
-          },
-          onError: function(error, payment) {
-            alert("حدث خطأ أثناء الدفع: " + (error.message || error));
-          }
+          onCancel: function() {},
+            onError: function(err) { alert('Payment Error: ' + (err.message || err)); }
         });
-      } catch (error) {
-        alert("يرجى فتح التطبيق داخل متصفح Pi Browser لإتمام عملية الدفع.");
+      } catch (e) {
+        alert(curLang === 'ar' ? '⚠️ لإتمام الدفع بعملة Pi، افتح التطبيق داخل Pi Browser.' : '⚠️ Open inside Pi Browser to pay with Pi.');
       }
     }
-  (function() {
-  var stLang = 'ar';
-  var stDict = [
-    ['المنصة البرمجية المعتمدة لهندسة القوى والتحكم الآلي', 'Certified Software Platform for Power & Automation Engineering'],
-    ['تسجيل الدخول باستخدام Pi', 'Sign in with Pi'],
-    ['ليس لديك حساب في شبكة Pi بعد؟', 'Don\'t have a Pi Network account yet?'],
-    ['لتحميل تطبيق Pi Network اضغط هنا', 'Click here to download Pi Network App'],
-    ['نسخ كود الدعوة:', 'Copy Invitation Code:'],
-    ['ادفع 1 Pi لفتح الكل مدى الحياة', 'Pay 1 Pi for 4 Uses'],
-    ['وجهتك الأولى للأدوات الكهربائية والمستلزمات الصناعية', 'Your First Destination for Electrical Tools & Industrial Supplies'],
-    ['متجر Magid Shop', 'Magid Shop Store'],
-    ['حاسبة أحمال المحركات ولوحات الباور 3 فاز', '3-Phase Motor Loads & Power Panels Calculator'],
-    ['قدرة المحرك الميكانيكية باللوحة:', 'Motor Mechanical Power on Nameplate:'],
-    ['أدخل القيمة الرقمية...', 'Enter numeric value...'],
-    ['وحدة القدرة:', 'Power Unit:'],
-    ['حصان (HP)', 'Horsepower (HP)'],
-    ['كيلووات (kW)', 'Kilowatt (kW)'],
-    ['بدء التحليل الهندسي للمحرك', 'Start Motor Engineering Analysis'],
-    ['المكتبة الرقمية الشاملة', 'Comprehensive Digital Library'],
-    ['مستشار الأدوية وبدائلها الذكي', 'Smart Medicine & Alternatives Advisor'],
-    ['المستشار الكهربائي الذكي', 'Smart Electrical Advisor'],
-    ['مستشار وموسوعة السيارات الشامل', 'Comprehensive Cars Advisor & Encyclopedia'],
-    ['مدونة النمر للمعلوميات', 'El-Nemr Info Blog'],
-    ['انتهت التجربة المجانية!', 'Free Trials Ended!'],
-    ['إغلاق', 'Close']
-  ];
 
-  // 1. توحيد مقاس جميع الأزرار وتنسيق الشريط العلوي
-  var css = document.createElement('style');
-  css.innerHTML = '#st-top-bar { position: sticky; top: 0; z-index: 999999; background: #0f172a; border-bottom: 2px solid #f59e0b; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; direction: rtl; box-shadow: 0 4px 15px rgba(0,0,0,0.8); } ' +
-    '.st-lbtn { border-radius: 8px; padding: 6px 14px; font-weight: bold; font-size: 13px; cursor: pointer; border: 1px solid #475569; } ' +
-    'button:not(.st-lbtn), a[href*="html"], a[href*="pinet"], a[href*="minepi"] { width: 100% !important; max-width: 100% !important; min-height: 48px !important; display: flex !important; align-items: center !important; justify-content: center !important; box-sizing: border-box !important; border-radius: 12px !important; font-size: 14px !important; font-weight: 800 !important; margin: 6px 0 !important; }';
-  document.head.appendChild(css);
-
-  window.switchAppLang = function(newLang) {
-    stLang = newLang;
-    document.documentElement.dir = stLang === 'ar' ? 'rtl' : 'ltr';
-    var bAr = document.getElementById('st-btn-ar');
-    var bEn = document.getElementById('st-btn-en');
-    bAr.style.background = stLang === 'ar' ? '#10b981' : '#1e293b';
-    bAr.style.color = stLang === 'ar' ? '#000' : '#fff';
-    bEn.style.background = stLang === 'en' ? '#10b981' : '#1e293b';
-    bEn.style.color = stLang === 'en' ? '#000' : '#fff';
-
-    var inp = document.querySelector('input[type="number"], input[type="text"]');
-    if (inp) inp.placeholder = stLang === 'ar' ? 'أدخل القيمة الرقمية...' : 'Enter numeric value...';
-
-    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
-    var n;
-    while ((n = walker.nextNode())) {
-      var v = n.nodeValue;
-      if (!v || !v.trim()) continue;
-      for (var i = 0; i < stDict.length; i++) {
-        var ar = stDict[i][0], en = stDict[i][1];
-        if (stLang === 'en' && v.indexOf(ar) !== -1) v = v.split(ar).join(en);
-        else if (stLang === 'ar' && v.indexOf(en) !== -1) v = v.split(en).join(ar);
-      }
-      n.nodeValue = v;
-    }
-  };
-
-  function initSmartApp() {
-    if (document.getElementById('st-top-bar')) return;
-    if (localStorage.getItem('smart_tech_credits') === null) {
-      localStorage.setItem('smart_tech_credits', '3');
-    }
-    var creds = localStorage.getItem('smart_tech_credits');
-
-    var bar = document.createElement('div');
-    bar.id = 'st-top-bar';
-    bar.innerHTML = '<div style="display:flex;align-items:center;gap:8px;">' +
-      '<span style="color:#fbbf24;font-weight:bold;font-size:13px;">⚡ المحاولات المتبقية: <b id="st-cred-num" style="color:#10b981;">' + creds + '</b></span></div>' +
-      '<div style="display:flex;gap:6px;">' +
-      '<button type="button" id="st-btn-ar" class="st-lbtn" onclick="window.switchAppLang(\'ar\')" style="background:#10b981;color:#000;border:none;">عربي</button>' +
-      '<button type="button" id="st-btn-en" class="st-lbtn" onclick="window.switchAppLang(\'en\')" style="background:#1e293b;color:#fff;">English</button></div>';
-    document.body.insertBefore(bar, document.body.firstChild);
-
-    // تحديث رقم المحاولات المتبقية لحظياً عند أي استخدام
-    setInterval(function() {
-      var el = document.getElementById('st-cred-num');
-      if (el) el.textContent = localStorage.getItem('smart_tech_credits') || '0';
-    }, 500);
-
-    // ربط زر المتجر برابط Magid Shop الرسمي
-    var allBtns = document.querySelectorAll('a, button');
-    for (var j = 0; j < allBtns.length; j++) {
-      if ((allBtns[j].textContent || '').indexOf('Magid Shop') !== -1) {
-        if (allBtns[j].tagName === 'A') allBtns[j].href = 'https://pinet.com';
-        else allBtns[j].onclick = function() { window.open('https://pinet.com', '_blank'); };
-      }
-    }
-  }
-
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initSmartApp);
-  else initSmartApp();
-})();
-</script>
+    updateCredDisplay();
+  </script>
 </body>
 </html>
