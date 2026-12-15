@@ -1,0 +1,19 @@
+export default async function handler(req, res) {
+  if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
+  const { action, paymentId, txid } = req.body;
+  const apiKey = process.env.PI_API_KEY;
+  const baseUrl = 'https://minepi.com';
+  const url = action === 'approve' ? `${baseUrl}${paymentId}/approve` : `${baseUrl}${paymentId}/complete`;
+
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: {
+      'Authorization': `Key ${apiKey}`,
+      'Content-Type': 'application/json'
+    },
+    body: action === 'complete' ? JSON.stringify({ txid }) : undefined
+  });
+
+  const data = await response.json();
+  return res.status(response.status).json(data);
+}
