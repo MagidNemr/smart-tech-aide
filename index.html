@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Smart Tech Aide | المنصة الهندسية</title>
-  <script src="https://minepi.com"></script>
+  <script src="https://sdk.minepi.com/pi-sdk.js"></script>"></script>
   <script>try { Pi.init({ version: "2.0" }); } catch(e) {}</script>
   <style>
     :root { --dark-bg: #090d16; --panel-bg: rgba(17, 24, 39, 0.92); --neon-blue: #38bdf8; --neon-green: #10b981; --neon-purple: #8b5cf6; --text-main: #f8fafc; --text-muted: #94a3b8; }
@@ -295,6 +295,46 @@
     }
 
     updateCredDisplay();
+    // تفعيل إعلانات شبكة Pi الرسمي (Pi Ad Network)
+    async function showPiAd(adType) {
+      try {
+        if (window.Pi && Pi.Ads) {
+          var isReady = await Pi.Ads.isAdReady(adType);
+          if (!isReady.ready) {
+            await Pi.Ads.requestAd(adType);
+          }
+          var res = await Pi.Ads.showAd(adType);
+          if (res.result === 'AD_REWARDED') {
+            var cur = parseInt(localStorage.getItem('smart_tech_credits') || '0', 10);
+            localStorage.setItem('smart_tech_credits', (cur + 1).toString());
+            updateCredDisplay();
+            document.getElementById('payModal').style.display = 'none';
+            alert(curLang === 'ar' ? '🎉 مبروك! حصلت على محاولة مجانية إضافية لمشاهدتك الإعلان.' : '🎉 Congrats! You earned 1 free credit for watching the ad.');
+          }
+        }
+      } catch (e) {}
+    }
+
+    // إضافة زر مشاهدة إعلان لربح محاولة مجانية داخل نافذة القفل
+    window.addEventListener('DOMContentLoaded', function() {
+      var payBtn = document.getElementById('m-pay-btn');
+      if (payBtn && !document.getElementById('m-ad-btn')) {
+        var adBtn = document.createElement('button');
+        adBtn.type = 'button';
+        adBtn.id = 'm-ad-btn';
+        adBtn.className = 'uni-btn btn-cyan';
+        adBtn.style.marginTop = '8px';
+        adBtn.textContent = '🎬 شاهد إعلان لربح محاولة مجانية';
+        adBtn.onclick = function() { showPiAd('rewarded'); };
+        payBtn.parentNode.insertBefore(adBtn, payBtn.nextSibling);
+      }
+      // طلب تجهيز إعلان مسبقاً
+      setTimeout(function() {
+        if (window.Pi && Pi.Ads) {
+          try { Pi.Ads.requestAd('interstitial'); Pi.Ads.requestAd('rewarded'); } catch(e) {}
+        }
+      }, 2000);
+    });
   </script>
 </body>
 </html>
