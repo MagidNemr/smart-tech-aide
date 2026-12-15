@@ -242,10 +242,16 @@
       res.style.display = 'block';
     }
 
-    async function authWithPi() {
+   async function authWithPi() {
       try {
         var auth = await Pi.authenticate(['username', 'payments'], function() {});
-        document.getElementById('btn-pi-auth').textContent = '✅ ' + auth.user.username;
+        var uname = auth.user.username;
+        document.getElementById('btn-pi-auth').textContent = '✅ ' + uname;
+        // وضع الأدمن للمطور
+        if (uname === 'اسم_حسابك_في_باي') {
+          localStorage.setItem('smart_tech_credits', '999999');
+          document.getElementById('st-cred-num').textContent = '∞ (Admin)';
+        }
       } catch (e) {
         alert(curLang === 'ar' ? '⚠️ يرجى فتح التطبيق داخل متصفح Pi Browser لتسجيل الدخول.' : '⚠️ Please open inside Pi Browser to sign in.');
       }
