@@ -626,11 +626,11 @@
 
     var bar = document.createElement('div');
     bar.id = 'st-top-bar';
-    bar.innerHTML = '<div style="display:flex;align-items:center;gap:8px;"><span style="color:#fbbf24;font-weight:bold;font-size:13px;">⚡ المحاولات المتبقية: <b id="st-cred-num" style="color:#10b981;">' + creds + '</b></span></div>' +
+    bar.innerHTML = '<div style="display:flex;align-items:center;gap:8px;">' +
+      '<span style="color:#fbbf24;font-weight:bold;font-size:13px;">⚡ المحاولات المتبقية: <b id="st-cred-num" style="color:#10b981;">' + creds + '</b></span></div>' +
       '<div style="display:flex;gap:6px;">' +
       '<button type="button" id="st-btn-ar" class="st-lbtn" onclick="window.switchAppLang(\'ar\')" style="background:#10b981;color:#000;border:none;">عربي</button>' +
-      '<button type="button" id="st-btn-en" class="st-lbtn" onclick="window.switchAppLang(\'en\')" style="background:#1e293b;color:#fff;">English</button>' +
-      '</div>';
+      '<button type="button" id="st-btn-en" class="st-lbtn" onclick="window.switchAppLang(\'en\')" style="background:#1e293b;color:#fff;">English</button></div>';
     document.body.insertBefore(bar, document.body.firstChild);
 
     // تحديث رقم المحاولات المتبقية لحظياً عند أي استخدام
