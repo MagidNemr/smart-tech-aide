@@ -464,7 +464,7 @@
     ) {
       return; // تجاهل هذه الأزرار واتركها مجانية دائماً
     }
-
+return;
         const storageKey = 'smart_tech_usage_item_' + index;
 
         if (item.tagName === 'BUTTON' && itemOnClick) {
@@ -501,6 +501,7 @@
 
     // 3. نافذة طلب الدفع الفخمة عند انتهاء التجربة المجانية
     function showUpgradeModal() {
+        return;
       const oldModal = document.getElementById('pro-upgrade-modal');
       if (oldModal) oldModal.remove();
 
@@ -579,6 +580,8 @@ setInterval(function() {
     }
   }
 }, 300);
+    localStorage.setItem('smart_tech_pro', 'true');
+localStorage.setItem('smart_tech_pro_unlocked', 'true');
 </script>
 </body>
 </html>
