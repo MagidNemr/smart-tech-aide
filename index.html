@@ -564,6 +564,21 @@
         alert("يرجى فتح التطبيق داخل متصفح Pi Browser لإتمام عملية الدفع.");
       }
     }
+    // فتح جميع الأدوات مجاناً وإلغاء قفل التجربة
+localStorage.setItem('isPaid', 'true');
+localStorage.setItem('unlocked', 'true');
+localStorage.setItem('proUnlocked', 'true');
+setInterval(function() {
+  var modals = document.querySelectorAll('div');
+  for (var i = 0; i < modals.length; i++) {
+    if (modals[i].innerText && modals[i].innerText.indexOf('انتهت التجربة المجانية') !== -1 && modals[i].children.length < 6) {
+      modals[i].style.display = 'none';
+      if (modals[i].parentElement && modals[i].parentElement.style.position === 'fixed') {
+        modals[i].parentElement.style.display = 'none';
+      }
+    }
+  }
+}, 300);
 </script>
 </body>
 </html>
