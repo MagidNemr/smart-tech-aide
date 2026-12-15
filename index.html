@@ -464,44 +464,39 @@
     ) {
       return; // تجاهل هذه الأزرار واتركها مجانية دائماً
     }
-return;
-        const storageKey = 'smart_tech_usage_item_' + index;
-
         if (item.tagName === 'BUTTON' && itemOnClick) {
           item.removeAttribute('onclick');
           item.addEventListener('click', function(e) {
-            const isPro = localStorage.getItem('smart_tech_pro_unlocked') === 'true';
-            const used = parseInt(localStorage.getItem(storageKey) || '0');
-            if (!isPro && used >= 1) {
+            var credits = localStorage.getItem('smart_tech_credits');
+            if (credits === null) { credits = 3; localStorage.setItem('smart_tech_credits', '3'); }
+            credits = parseInt(credits, 10);
+            if (credits <= 0) {
               e.preventDefault();
               e.stopPropagation();
               showUpgradeModal();
               return;
             }
-            localStorage.setItem(storageKey, '1');
+            localStorage.setItem('smart_tech_credits', (credits - 1).toString());
             new Function(itemOnClick)();
           });
         } else {
           item.addEventListener('click', function(e) {
-            const isPro = localStorage.getItem('smart_tech_pro_unlocked') === 'true';
-            if (isPro) return;
-
-            const used = parseInt(localStorage.getItem(storageKey) || '0');
-            if (used >= 1) {
+            var credits = localStorage.getItem('smart_tech_credits');
+            if (credits === null) { credits = 3; localStorage.setItem('smart_tech_credits', '3'); }
+            credits = parseInt(credits, 10);
+            if (credits <= 0) {
               e.preventDefault();
               e.stopPropagation();
               showUpgradeModal();
             } else {
-              localStorage.setItem(storageKey, '1');
+              localStorage.setItem('smart_tech_credits', (credits - 1).toString());
             }
           });
         }
-      });
-    });
 
     // 3. نافذة طلب الدفع الفخمة عند انتهاء التجربة المجانية
     function showUpgradeModal() {
-        return;
+       
       const oldModal = document.getElementById('pro-upgrade-modal');
       if (oldModal) oldModal.remove();
 
@@ -545,14 +540,10 @@ return;
             console.log("جاهز لموافقة الخادم:", paymentId);
           },
           onReadyForServerCompletion: function(paymentId, txid) {
-            localStorage.setItem('smart_tech_pro_unlocked', 'true');
-            showVIPWelcome("تم التفعيل الملكي! جميع الأدوات مفتوحة الآن");
-            const payBtn = document.getElementById('pi-pay-btn');
-            if (payBtn) {
-              payBtn.innerHTML = "👑 النسخة الاحترافية مفعلة بالكامل ✅";
-              payBtn.style.background = "linear-gradient(135deg, #064e3b, #047857)";
-              payBtn.style.color = "#ffffff";
-            }
+           var curCredits = parseInt(localStorage.getItem('smart_tech_credits') || '0', 10);
+          var newTotal = curCredits + 4;
+          localStorage.setItem('smart_tech_credits', newTotal.toString());
+          alert('✅ تم الدفع بنجاح! تم شحن 4 استخدامات جديدة في رصيدك (الرصيد الحالي: ' + newTotal + ').');
           },
           onCancel: function(paymentId) {
             console.log("تم إلغاء الدفع:", paymentId);
@@ -565,23 +556,7 @@ return;
         alert("يرجى فتح التطبيق داخل متصفح Pi Browser لإتمام عملية الدفع.");
       }
     }
-    // فتح جميع الأدوات مجاناً وإلغاء قفل التجربة
-localStorage.setItem('isPaid', 'true');
-localStorage.setItem('unlocked', 'true');
-localStorage.setItem('proUnlocked', 'true');
-setInterval(function() {
-  var modals = document.querySelectorAll('div');
-  for (var i = 0; i < modals.length; i++) {
-    if (modals[i].innerText && modals[i].innerText.indexOf('انتهت التجربة المجانية') !== -1 && modals[i].children.length < 6) {
-      modals[i].style.display = 'none';
-      if (modals[i].parentElement && modals[i].parentElement.style.position === 'fixed') {
-        modals[i].parentElement.style.display = 'none';
-      }
-    }
-  }
-}, 300);
-    localStorage.setItem('smart_tech_pro', 'true');
-localStorage.setItem('smart_tech_pro_unlocked', 'true');
+  
 </script>
 </body>
 </html>
