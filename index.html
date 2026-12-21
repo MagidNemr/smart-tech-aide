@@ -31,24 +31,18 @@
   </style>
 </head>
 <body>
-<div id="st-top-bar" style="position:sticky; top:0; z-index:9999; background:linear-gradient(135deg, #070b14, #111c33); border-bottom:2px solid #f59e0b; padding:7px 10px; display:flex; align-items:center; justify-content:space-between; gap:6px; box-shadow:0 4px 15px rgba(0,0,0,0.6);">
-    <select id="st-lang-select" onchange="setAppLang(this.value)" style="background:#0f172a; color:#38bdf8; border:1.5px solid #38bdf8; border-radius:20px; padding:4px 10px; font-size:12px; font-weight:800; cursor:pointer; outline:none; flex-shrink:0;">
-      <option value="ar" selected>🌐 العربية</option>
-      <option value="en">🌐 English</option>
-      <option value="fr">🌐 Français</option>
-      <option value="de">🌐 Deutsch</option>
-      <option value="es">🌐 Español</option>
-      <option value="zh">🌐 中文</option>
-    </select>
-
-    <div style="background:rgba(245,158,11,0.12); border:1.5px solid #f59e0b; border-radius:20px; padding:4px 12px; font-size:12px; font-weight:900; color:#fbbf24; white-space:nowrap; box-shadow:0 0 10px rgba(245,158,11,0.2);">
-      ⚡ <span id="lbl-cred">المحاولات</span>: <span id="st-cred-num" style="color:#fff;">3</span>
-    </div>
-
-    <div id="st-live-clock" style="background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.4); border-radius:20px; padding:4px 9px; font-size:10.5px; font-weight:700; color:#e0f2fe; direction:ltr; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
-      🕒 --:--
-    </div>
-  </div>
+<div id="st-top-bar" style="display:flex !important; position:relative !important; z-index:99999 !important; width:100% !important; min-height:46px !important; background:#070b14 !important; border-bottom:2px solid #f59e0b !important; padding:8px 12px !important; align-items:center !important; justify-content:space-between !important; gap:8px !important; box-sizing:border-box !important;">
+  <select id="st-lang-select" onchange="setAppLang(this.value)" style="display:inline-block !important; background:#0f172a !important; color:#38bdf8 !important; border:1.5px solid #38bdf8 !important; border-radius:20px !important; padding:5px 10px !important; font-size:13px !important; font-weight:bold !important; cursor:pointer !important;">
+    <option value="ar" selected>🌐 العربية</option>
+    <option value="en">🌐 English</option>
+    <option value="fr">🌐 Français</option>
+    <option value="de">🌐 Deutsch</option>
+    <option value="es">🌐 Español</option>
+    <option value="zh">🌐 中文</option>
+  </select>
+  <span style="display:inline-block !important; background:rgba(245,158,11,0.15) !important; border:1px solid #f59e0b !important; border-radius:20px !important; padding:4px 10px !important; color:#fbbf24 !important; font-weight:bold !important; font-size:12px !important;">⚡ <span id="lbl-cred">المحاولات</span>: <b id="st-cred-num" style="color:#fff !important;">3</b></span>
+  <span id="st-live-clock" style="display:inline-block !important; color:#e0f2fe !important; font-size:11.5px !important; font-weight:bold !important; direction:ltr !important;">🕒 --:--</span>
+</div>
   <header>
     <h1>⚡ SMART TECH AIDE ⚡</h1>
     <p id="txt-sub">المنصة البرمجية المعتمدة لهندسة القوى والتحكم الآلي</p>
