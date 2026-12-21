@@ -31,8 +31,8 @@
   </style>
 </head>
 <body>
-<div id="st-top-bar" style="display:flex !important; position:relative !important; z-index:99999 !important; width:100% !important; min-height:46px !important; background:#070b14 !important; border-bottom:2px solid #f59e0b !important; padding:8px 12px !important; align-items:center !important; justify-content:space-between !important; gap:8px !important; box-sizing:border-box !important;">
-  <select id="st-lang-select" onchange="setAppLang(this.value)" style="display:inline-block !important; background:#0f172a !important; color:#38bdf8 !important; border:1.5px solid #38bdf8 !important; border-radius:20px !important; padding:5px 10px !important; font-size:13px !important; font-weight:bold !important; cursor:pointer !important;">
+<div id="st-top-bar" style="display:flex !important; position:sticky !important; top:0 !important; z-index:99999 !important; width:100% !important; background:linear-gradient(135deg, #070b14, #111c33) !important; border-bottom:2px solid #f59e0b !important; padding:7px 14px !important; align-items:center !important; justify-content:space-between !important; gap:10px !important; box-sizing:border-box !important; box-shadow:0 4px 15px rgba(0,0,0,0.5) !important;">
+  <select id="st-lang-select" onchange="setAppLang(this.value)" style="width:auto !important; min-width:115px !important; max-width:140px !important; height:34px !important; background:#0f172a !important; color:#38bdf8 !important; border:1.5px solid #38bdf8 !important; border-radius:20px !important; padding:4px 12px !important; font-size:12.5px !important; font-weight:800 !important; cursor:pointer !important; outline:none !important; flex-shrink:0 !important;">
     <option value="ar" selected>🌐 العربية</option>
     <option value="en">🌐 English</option>
     <option value="fr">🌐 Français</option>
@@ -40,8 +40,14 @@
     <option value="es">🌐 Español</option>
     <option value="zh">🌐 中文</option>
   </select>
-  <span style="display:inline-block !important; background:rgba(245,158,11,0.15) !important; border:1px solid #f59e0b !important; border-radius:20px !important; padding:4px 10px !important; color:#fbbf24 !important; font-weight:bold !important; font-size:12px !important;">⚡ <span id="lbl-cred">المحاولات</span>: <b id="st-cred-num" style="color:#fff !important;">3</b></span>
-  <span id="st-live-clock" style="display:inline-block !important; color:#e0f2fe !important; font-size:11.5px !important; font-weight:bold !important; direction:ltr !important;">🕒 --:--</span>
+
+  <div style="width:auto !important; background:rgba(245,158,11,0.14) !important; border:1.5px solid #f59e0b !important; border-radius:20px !important; padding:4px 14px !important; font-size:12px !important; font-weight:900 !important; color:#fbbf24 !important; white-space:nowrap !important; box-shadow:0 0 10px rgba(245,158,11,0.2) !important;">
+    ⚡ <span id="lbl-cred">المحاولات</span>: <span id="st-cred-num" style="color:#fff !important;">3</span>
+  </div>
+
+  <div id="st-live-clock" style="width:auto !important; background:rgba(56,189,248,0.1) !important; border:1px solid rgba(56,189,248,0.4) !important; border-radius:20px !important; padding:4px 12px !important; font-size:11.5px !important; font-weight:700 !important; color:#e0f2fe !important; direction:ltr !important; white-space:nowrap !important;">
+    🕒 --:--
+  </div>
 </div>
   <header>
     <h1>⚡ SMART TECH AIDE ⚡</h1>
