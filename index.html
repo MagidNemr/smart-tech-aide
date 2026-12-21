@@ -31,67 +31,24 @@
   </style>
 </head>
 <body>
-<div id="st-top-bar" style="position:sticky; top:0; z-index:9999; background:linear-gradient(135deg, rgba(6,13,31,0.96), rgba(15,41,74,0.96)); backdrop-filter:blur(12px); border-bottom:1.5px solid rgba(56,189,248,0.45); padding:8px 12px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; box-shadow:0 4px 18px rgba(0,0,0,0.45);">
-    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-      <span id="st-tries-badge" style="background:rgba(251,191,36,0.12); border:1px solid rgba(251,191,36,0.45); color:#fbbf24; font-weight:800; font-size:11.5px; padding:4px 9px; border-radius:20px;">⚡ <span id="st-tries-label">المحاولات المتبقية</span>: <b id="st-tries-count">3</b></span>
-      <span id="st-live-clock" style="background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.35); color:#e0f2fe; font-size:11px; font-weight:700; padding:4px 9px; border-radius:20px; direction:ltr; display:inline-flex; align-items:center; gap:4px;">🕒 --:--:--</span>
+<div id="st-top-bar" style="position:sticky; top:0; z-index:9999; background:linear-gradient(135deg, #070b14, #111c33); border-bottom:2px solid #f59e0b; padding:7px 10px; display:flex; align-items:center; justify-content:space-between; gap:6px; box-shadow:0 4px 15px rgba(0,0,0,0.6);">
+    <select id="st-lang-select" onchange="setAppLang(this.value)" style="background:#0f172a; color:#38bdf8; border:1.5px solid #38bdf8; border-radius:20px; padding:4px 10px; font-size:12px; font-weight:800; cursor:pointer; outline:none; flex-shrink:0;">
+      <option value="ar" selected>🌐 العربية</option>
+      <option value="en">🌐 English</option>
+      <option value="fr">🌐 Français</option>
+      <option value="de">🌐 Deutsch</option>
+      <option value="es">🌐 Español</option>
+      <option value="zh">🌐 中文</option>
+    </select>
+
+    <div style="background:rgba(245,158,11,0.12); border:1.5px solid #f59e0b; border-radius:20px; padding:4px 12px; font-size:12px; font-weight:900; color:#fbbf24; white-space:nowrap; box-shadow:0 0 10px rgba(245,158,11,0.2);">
+      ⚡ <span id="lbl-cred">المحاولات</span>: <span id="st-cred-num" style="color:#fff;">3</span>
     </div>
-    <div style="display:flex; align-items:center; gap:5px;">
-      <span style="color:#38bdf8; font-size:13px;">🌐</span>
-      <select id="st-lang-select" onchange="applySmartTechLang(this.value)" style="background:#0f172a; color:#f8fafc; border:1.5px solid #38bdf8; border-radius:10px; padding:4px 8px; font-size:12px; font-weight:700; cursor:pointer; outline:none;">
-        <option value="ar" selected>🇸🇦 العربية</option>
-        <option value="en">🇺🇸 English</option>
-        <option value="fr">🇫🇷 Français</option>
-        <option value="de">🇩🇪 Deutsch</option>
-        <option value="es">🇪🇸 Español</option>
-        <option value="zh">🇨🇳 中文</option>
-      </select>
+
+    <div id="st-live-clock" style="background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.4); border-radius:20px; padding:4px 9px; font-size:10.5px; font-weight:700; color:#e0f2fe; direction:ltr; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+      🕒 --:--
     </div>
   </div>
-
-  <script>
-    const ST_I18N = {
-      ar: { dir:'rtl', locale:'ar-EG', tries:'المحاولات المتبقية', sub:'المنصة البرمجية المعتمدة لهندسة القوى والتحكم الآلي', piBtn:'👤 تسجيل الدخول باستخدام Pi', shopBtn:'🛒 متجر Magid Shop للمعدات الكهربائية', calcTitle:'⚙ حاسبة أحمال المحركات ولوحات الباور 3 فاز', powerLbl:'قدرة المحرك الميكانيكية باللوحة:', unitLbl:'وحدة القدرة:', hp:'حصان (HP)', kw:'كيلووات (kW)', analyzeBtn:'🔍 بدء التحليل الهندسي للمحرك', toolsTitle:'🧰 الأدوات والمستشارون الذكيون', rights:'جميع الحقوق محفوظة © المهندس المطور ماجد نمر' },
-      en: { dir:'ltr', locale:'en-US', tries:'Remaining Tries', sub:'Certified Software Platform for Power & Automation Engineering', piBtn:'👤 Sign in with Pi', shopBtn:'🛒 Magid Shop Electrical Equipment', calcTitle:'⚙ 3-Phase Motor & Power Panel Calculator', powerLbl:'Rated Mechanical Motor Power:', unitLbl:'Power Unit:', hp:'Horsepower (HP)', kw:'Kilowatt (kW)', analyzeBtn:'🔍 Start Engineering Motor Analysis', toolsTitle:'🧰 Smart Engineering Tools & Advisors', rights:'All Rights Reserved © Eng. Developer Magid Nemr' },
-      fr: { dir:'ltr', locale:'fr-FR', tries:'Essais restants', sub:'Plateforme logicielle certifiée pour l\'ingénierie électrique et l\'automatisation', piBtn:'👤 Se connecter avec Pi', shopBtn:'🛒 Boutique Électrique Magid Shop', calcTitle:'⚙ Calculateur de Moteurs Triphasés et Armoires', powerLbl:'Puissance mécanique nominale du moteur :', unitLbl:'Unité de puissance :', hp:'Chevaux (HP)', kw:'Kilowatt (kW)', analyzeBtn:'🔍 Lancer l\'analyse du moteur', toolsTitle:'🧰 Outils et Conseillers Intelligents', rights:'Tous droits réservés © Ing. Développeur Magid Nemr' },
-      de: { dir:'ltr', locale:'de-DE', tries:'Verbleibende Versuche', sub:'Zertifizierte Softwareplattform für Energietechnik & Automatisierung', piBtn:'👤 Mit Pi anmelden', shopBtn:'🛒 Magid Shop Elektroausrüstung', calcTitle:'⚙ 3-Phasen-Motor- & Schaltschrankrechner', powerLbl:'Mechanische Nennleistung des Motors:', unitLbl:'Leistungseinheit:', hp:'Pferdestärke (HP)', kw:'Kilowatt (kW)', analyzeBtn:'🔍 Technische Motoranalyse starten', toolsTitle:'🧰 Intelligente Werkzeuge & Berater', rights:'Alle Rechte vorbehalten © Ing. Entwickler Magid Nemr' },
-      es: { dir:'ltr', locale:'es-ES', tries:'Intentos restantes', sub:'Plataforma de software certificada para ingeniería eléctrica y automatización', piBtn:'👤 Iniciar sesión con Pi', shopBtn:'🛒 Tienda Eléctrica Magid Shop', calcTitle:'⚙ Calculadora de Motores Trifásicos y Tableros', powerLbl:'Potencia mecánica nominal del motor:', unitLbl:'Unidad de potencia:', hp:'Caballos (HP)', kw:'Kilovatio (kW)', analyzeBtn:'🔍 Iniciar análisis del motor', toolsTitle:'🧰 Herramientas y Asesores Inteligentes', rights:'Todos los derechos reservados © Ing. Desarrollador Magid Nemr' },
-      zh: { dir:'ltr', locale:'zh-CN', tries:'剩余次数', sub:'认证电力与自动化工程软件平台', piBtn:'👤 使用 Pi 登录', shopBtn:'🛒 Magid Shop 电气设备商城', calcTitle:'⚙ 三相电机与配电柜负载计算器', powerLbl:'电机铭牌机械功率：', unitLbl:'功率单位：', hp:'马力 (HP)', kw:'千瓦 (kW)', analyzeBtn:'🔍 开始电机工程分析', toolsTitle:'🧰 智能工具与专业顾问', rights:'版权所有 © 开发工程师 Magid Nemr' }
-    };
-
-    function applySmartTechLang(lang) {
-      const t = ST_I18N[lang] || ST_I18N.ar;
-      document.documentElement.dir = t.dir;
-      document.documentElement.lang = lang;
-      const triesEl = document.getElementById('st-tries-label');
-      if (triesEl) triesEl.textContent = t.tries;
-      const subEl = document.querySelector('header p');
-      if (subEl) subEl.textContent = t.sub;
-      const shopLink = document.getElementById('st-shop-link');
-      if (shopLink) shopLink.textContent = t.shopBtn;
-      const piBtn = document.getElementById('st-pi-btn') || document.querySelector('.top-btns button');
-      if (piBtn) piBtn.textContent = t.piBtn;
-      if (typeof setStLang === 'function') {
-        try { setStLang(lang === 'ar' ? 'ar' : 'en'); } catch(e) {}
-      }
-      updateStClock();
-    }
-
-    function updateStClock() {
-      const el = document.getElementById('st-live-clock');
-      if (!el) return;
-      const sel = document.getElementById('st-lang-select');
-      const lang = sel ? sel.value : 'ar';
-      const locale = (ST_I18N[lang] || ST_I18N.ar).locale;
-      const now = new Date();
-      const dateStr = now.toLocaleDateString(locale, { weekday:'short', year:'numeric', month:'short', day:'numeric' });
-      const timeStr = now.toLocaleTimeString(locale, { hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:true });
-      el.innerHTML = '📅 ' + dateStr + ' | 🕒 ' + timeStr;
-    }
-    updateStClock();
-    setInterval(updateStClock, 1000);
-  </script>
-
   <header>
     <h1>⚡ SMART TECH AIDE ⚡</h1>
     <p id="txt-sub">المنصة البرمجية المعتمدة لهندسة القوى والتحكم الآلي</p>
@@ -143,14 +100,14 @@
 
   <script>
     var curLang = 'ar';
-    var texts = {
+   var texts = {
       ar: {
-        cred: '⚡ المحاولات المتبقية:',
+        cred: '⚡ المحاولات',
         sub: 'المنصة البرمجية المعتمدة لهندسة القوى والتحكم الآلي',
         auth: '👤 تسجيل الدخول باستخدام Pi',
-        pay: '💎 ادفع 1 Pi لشحن 4 استخدامات إضافية',
+        pay: '💎 شحن 4 استخدامات إضافية (1 Pi)',
         store: '🛒 متجر Magid Shop للمعدات الكهربائية',
-        calcH: '⚙️ حاسبة أحمال المحركات ولوحات الباور 3 فاز',
+        calcH: '⚙ حاسبة أحمال المحركات ولوحات الباور 3 فاز',
         pow: 'قدرة المحرك الميكانيكية باللوحة:',
         ph: 'أدخل القيمة الرقمية (مثال: 10)',
         unit: 'وحدة القدرة:',
@@ -162,7 +119,7 @@
         med: '💊 مستشار الأدوية وبدائلها الذكي',
         ele: '⚡ المستشار الكهربائي الذكي',
         car: '🚗 مستشار وموسوعة السيارات الشامل',
-        con: '🔌 حاسبة أقطار مواسير الكابلات',
+        cab: '🔌 حاسبة أقطار مواسير الكابلات',
         fac: '📊 حاسبة تحسين معامل القدرة',
         mTitle: 'انتهى رصيد الاستخدامات!',
         mDesc: 'لقد استنفدت رصيدك الحالي. ادفع 1 Pi الآن لشحن 4 استخدامات إضافية جديدة فوراً!',
@@ -171,12 +128,12 @@
         foot: 'جميع الحقوق محفوظة © المهندس المطور ماجد نمر'
       },
       en: {
-        cred: '⚡ Remaining Credits:',
+        cred: '⚡ Credits',
         sub: 'Certified Software Platform for Power & Automation Engineering',
         auth: '👤 Sign in with Pi',
         pay: '💎 Pay 1 Pi for 4 Additional Uses',
         store: '🛒 Magid Shop Electrical Equipment Store',
-        calcH: '⚙️ 3-Phase Motor Loads & Power Panels Calculator',
+        calcH: '⚙ 3-Phase Motor Loads & Power Panels Calculator',
         pow: 'Motor Mechanical Power on Nameplate:',
         ph: 'Enter numeric value (e.g., 10)',
         unit: 'Power Unit:',
@@ -188,57 +145,163 @@
         med: '💊 Smart Medicine & Alternatives Advisor',
         ele: '⚡ Smart Electrical Advisor',
         car: '🚗 Comprehensive Cars Advisor & Encyclopedia',
-        con: '🔌 Cable Conduit Size Calculator',
+        cab: '🔌 Cable Conduit Size Calculator',
         fac: '📊 Power Factor Correction Calculator',
         mTitle: 'Credits Exhausted!',
         mDesc: 'You have used your available credits. Pay 1 Pi now to recharge 4 new uses immediately!',
         mPay: '💎 Pay 1 Pi to Recharge 4 Uses',
         mClose: '✕ Close',
         foot: 'All Rights Reserved © Eng. Developer Magid Nemr'
+      },
+      fr: {
+        cred: '⚡ Crédits',
+        sub: 'Plateforme logicielle certifiée pour l\'ingénierie électrique et l\'automatisation',
+        auth: '👤 Se connecter avec Pi',
+        pay: '💎 Payer 1 Pi pour 4 utilisations supplémentaires',
+        store: '🛒 Boutique Électrique Magid Shop',
+        calcH: '⚙ Calculateur de Moteurs Triphasés et Armoires',
+        pow: 'Puissance mécanique nominale du moteur :',
+        ph: 'Entrez la valeur numérique (ex: 10)',
+        unit: 'Unité de puissance :',
+        hp: 'Chevaux (HP)',
+        kw: 'Kilowatt (kW)',
+        calcBtn: '🔍 Lancer l\'analyse technique du moteur',
+        toolsH: '🧰 Outils et Conseillers Intelligents',
+        lib: '📚 Bibliothèque Numérique Complète',
+        med: '💊 Conseiller Intelligent Médicaments & Alternatives',
+        ele: '⚡ Conseiller Électrique Intelligent',
+        car: '🚗 Conseiller & Encyclopédie Automobile',
+        cab: '🔌 Calculateur de Diamètre de Conduits',
+        fac: '📊 Calculateur de Correction du Facteur de Puissance',
+        mTitle: 'Crédits épuisés !',
+        mDesc: 'Vous avez utilisé vos crédits. Payez 1 Pi maintenant pour recharger 4 nouvelles utilisations !',
+        mPay: '💎 Payer 1 Pi pour 4 utilisations',
+        mClose: '✕ Fermer',
+        foot: 'Tous droits réservés © Ing. Développeur Magid Nemr'
+      },
+      de: {
+        cred: '⚡ Guthaben',
+        sub: 'Zertifizierte Softwareplattform für Energietechnik & Automatisierung',
+        auth: '👤 Mit Pi anmelden',
+        pay: '💎 1 Pi für 4 zusätzliche Nutzungen zahlen',
+        store: '🛒 Magid Shop Elektroausrüstung',
+        calcH: '⚙ 3-Phasen-Motor- & Schaltschrankrechner',
+        pow: 'Mechanische Nennleistung des Motors:',
+        ph: 'Zahlenwert eingeben (z. B. 10)',
+        unit: 'Leistungseinheit:',
+        hp: 'Pferdestärke (HP)',
+        kw: 'Kilowatt (kW)',
+        calcBtn: '🔍 Technische Motoranalyse starten',
+        toolsH: '🧰 Intelligente Werkzeuge & Berater',
+        lib: '📚 Umfassende Digitale Bibliothek',
+        med: '💊 Intelligenter Medikamenten-Berater',
+        ele: '⚡ Intelligenter Elektro-Berater',
+        car: '🚗 Umfassender Auto-Berater & Enzyklopädie',
+        cab: '🔌 Kabelrohr-Durchmesserrechner',
+        fac: '📊 Leistungsfaktorkorrektur-Rechner',
+        mTitle: 'Guthaben aufgebraucht!',
+        mDesc: 'Ihr Guthaben ist erschöpft. Zahlen Sie jetzt 1 Pi für 4 neue Nutzungen!',
+        mPay: '💎 1 Pi für 4 Nutzungen zahlen',
+        mClose: '✕ Schließen',
+        foot: 'Alle Rechte vorbehalten © Ing. Entwickler Magid Nemr'
+      },
+      es: {
+        cred: '⚡ Créditos',
+        sub: 'Plataforma de software certificada para ingeniería eléctrica y automatización',
+        auth: '👤 Iniciar sesión con Pi',
+        pay: '💎 Pagar 1 Pi por 4 usos adicionales',
+        store: '🛒 Tienda Eléctrica Magid Shop',
+        calcH: '⚙ Calculadora de Motores Trifásicos y Tableros',
+        pow: 'Potencia mecánica nominal del motor:',
+        ph: 'Ingrese valor numérico (ej: 10)',
+        unit: 'Unidad de potencia:',
+        hp: 'Caballos (HP)',
+        kw: 'Kilovatio (kW)',
+        calcBtn: '🔍 Iniciar análisis técnico del motor',
+        toolsH: '🧰 Herramientas y Asesores Inteligentes',
+        lib: '📚 Biblioteca Digital Completa',
+        med: '💊 Asesor Inteligente de Medicamentos',
+        ele: '⚡ Asesor Eléctrico Inteligente',
+        car: '🚗 Asesor y Enciclopedia Automotriz',
+        cab: '🔌 Calculadora de Diámetro de Tuberías',
+        fac: '📊 Calculadora de Factor de Potencia',
+        mTitle: '¡Créditos agotados!',
+        mDesc: 'Has agotado tus créditos. ¡Paga 1 Pi ahora para recargar 4 nuevos usos al instante!',
+        mPay: '💎 Pagar 1 Pi por 4 usos',
+        mClose: '✕ Cerrar',
+        foot: 'Todos los derechos reservados © Ing. Desarrollador Magid Nemr'
+      },
+      zh: {
+        cred: '⚡ 剩余次数',
+        sub: '认证电力与自动化工程软件平台',
+        auth: '👤 使用 Pi 登录',
+        pay: '💎 支付 1 Pi 充值 4 次额外使用',
+        store: '🛒 Magid Shop 电气设备商城',
+        calcH: '⚙ 三相电机与配电柜负载计算器',
+        pow: '电机铭牌机械功率：',
+        ph: '输入数字（例如：10）',
+        unit: '功率单位：',
+        hp: '马力 (HP)',
+        kw: '千瓦 (kW)',
+        calcBtn: '🔍 开始电机工程分析',
+        toolsH: '🧰 智能工具与专业顾问',
+        lib: '📚 综合数字图书馆',
+        med: '💊 智能药物与替代品顾问',
+        ele: '⚡ 智能电气工程顾问',
+        car: '🚗 综合汽车顾问与百科全书',
+        cab: '🔌 电缆导管尺寸计算器',
+        fac: '📊 功率因数校正计算器',
+        mTitle: '使用次数已用完！',
+        mDesc: '您已用完当前次数。立即支付 1 Pi 充值 4 次新使用机会！',
+        mPay: '💎 支付 1 Pi 充值 4 次',
+        mClose: '✕ 关闭',
+        foot: '版权所有 © 开发工程师 Magid Nemr'
       }
     };
+
+    var langLocales = { ar:'ar-EG', en:'en-US', fr:'fr-FR', de:'de-DE', es:'es-ES', zh:'zh-CN' };
+
+    function updateStClock() {
+      var el = document.getElementById('st-live-clock');
+      if (!el) return;
+      var loc = langLocales[curLang] || 'ar-EG';
+      var now = new Date();
+      var d = now.toLocaleDateString(loc, { day:'numeric', month:'short', year:'numeric' });
+      var tm = now.toLocaleTimeString(loc, { hour:'2-digit', minute:'2-digit', hour12:true });
+      el.textContent = '📅 ' + d + ' | 🕒 ' + tm;
+    }
+    updateStClock();
+    setInterval(updateStClock, 1000);
 
     function updateCredDisplay() {
       if (localStorage.getItem('smart_tech_credits') === null) {
         localStorage.setItem('smart_tech_credits', '3');
       }
-      document.getElementById('st-cred-num').textContent = localStorage.getItem('smart_tech_credits');
+      var el = document.getElementById('st-cred-num');
+      if (el) el.textContent = localStorage.getItem('smart_tech_credits');
     }
 
     function setAppLang(lang) {
       curLang = lang;
       document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
       document.documentElement.lang = lang;
-      var t = texts[lang];
-      document.getElementById('st-btn-ar').style.background = lang === 'ar' ? '#10b981' : '#1e293b';
-      document.getElementById('st-btn-ar').style.color = lang === 'ar' ? '#000' : '#fff';
-      document.getElementById('st-btn-en').style.background = lang === 'en' ? '#10b981' : '#1e293b';
-      document.getElementById('st-btn-en').style.color = lang === 'en' ? '#000' : '#fff';
+      var t = texts[lang] || texts.ar;
 
-      document.getElementById('lbl-cred').textContent = t.cred;
-      document.getElementById('txt-sub').textContent = t.sub;
-      document.getElementById('btn-pi-auth').textContent = t.auth;
-      document.getElementById('btn-pi-pay').textContent = t.pay;
-      document.getElementById('btn-store').textContent = t.store;
-      document.getElementById('txt-calc-h').textContent = t.calcH;
-      document.getElementById('lbl-pow').textContent = t.pow;
-      document.getElementById('indPower').placeholder = t.ph;
-      document.getElementById('lbl-unit').textContent = t.unit;
-      document.getElementById('opt-hp').textContent = t.hp;
-      document.getElementById('opt-kw').textContent = t.kw;
-      document.getElementById('btn-calc').textContent = t.calcBtn;
-      document.getElementById('txt-tools-h').textContent = t.toolsH;
-      document.getElementById('t-lib').textContent = t.lib;
-      document.getElementById('t-med').textContent = t.med;
-      document.getElementById('t-ele').textContent = t.ele;
-      document.getElementById('t-car').textContent = t.car;
-      document.getElementById('t-con').textContent = t.con;
-      document.getElementById('t-fac').textContent = t.fac;
-      document.getElementById('m-title').textContent = t.mTitle;
-      document.getElementById('m-desc').textContent = t.mDesc;
-      document.getElementById('m-pay-btn').textContent = t.mPay;
-      document.getElementById('m-close-btn').textContent = t.mClose;
-      document.getElementById('txt-foot').textContent = t.foot;
+      var map = {
+        'lbl-cred': t.cred, 'txt-sub': t.sub, 'btn-pi-auth': t.auth, 'btn-pi-pay': t.pay,
+        'btn-store': t.store, 'txt-calc-h': t.calcH, 'lbl-pow': t.pow, 'lbl-unit': t.unit,
+        'opt-hp': t.hp, 'opt-kw': t.kw, 'btn-calc': t.calcBtn, 'txt-tools-h': t.toolsH,
+        't-lib': t.lib, 't-med': t.med, 't-ele': t.ele, 't-car': t.car, 't-cab': t.cab,
+        't-fac': t.fac, 'm-title': t.mTitle, 'm-desc': t.mDesc, 'm-pay-btn': t.mPay,
+        'm-close-btn': t.mClose, 'txt-foot': t.foot
+      };
+      for (var id in map) {
+        var el = document.getElementById(id);
+        if (el) el.textContent = map[id];
+      }
+      var inp = document.getElementById('inpPower');
+      if (inp) inp.placeholder = t.ph;
+      updateStClock();
     }
 
     function useTool(target) {
