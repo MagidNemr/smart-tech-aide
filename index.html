@@ -315,6 +315,16 @@
       }
       var inp = document.getElementById('inpPower');
       if (inp) inp.placeholder = t.ph;
+      var backBtns = document.querySelectorAll('#st-top-bar button');
+      var backTxt = { ar:'← رجوع', en:'← Back', fr:'← Retour', de:'← Zurück', es:'← Volver', zh:'← 返回' };
+      if (backBtns[0]) backBtns[0].textContent = backTxt[lang] || '← Back';
+
+      var allBtns = document.querySelectorAll('button');
+      allBtns.forEach(function(b) {
+        if (b.textContent.indexOf('مواسير الكابلات') !== -1 || b.textContent.indexOf('Conduit') !== -1 || b.textContent.indexOf('Conduits') !== -1 || b.textContent.indexOf('Kabelrohr') !== -1 || b.textContent.indexOf('Tuberías') !== -1 || b.textContent.indexOf('导管') !== -1) {
+          b.textContent = t.cab;
+        }
+      });
       updateStClock();
     }
 
